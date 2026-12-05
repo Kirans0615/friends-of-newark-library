@@ -1,0 +1,78 @@
+# Assumptions & judgment calls
+
+Per the brief: work autonomously, don't invent facts about the library, and document every ambiguous call here instead of stopping to ask. This is that document, in roughly the order each decision came up.
+
+## Tech stack: static HTML/CSS/JS, not React/shadcn/Next.js
+
+The brief's three "Feature" specs assumed a shadcn + Tailwind + TypeScript + Next.js project (`components/ui`, `"use client"`, `framer-motion`, `next/image`). The brief's own **Tech** requirement said the opposite: *"a single self-contained static site... that I can deploy as-is. No backend required."* Those two instructions conflict, and a Friends-of-the-library nonprofit site has no real need for a React build pipeline.
+
+**Call made:** built a dependency-free static site, and ported the two legitimately-reusable *ideas* from the feature specs into vanilla JS/CSS:
+- **Feature 1's 3D book carousel** → a 3D "category shelf" on `book-sales.html` (`assets/js/book-shelf.js`), rebuilt from scratch in plain JS using the same transform math, with no React/JSX.
+- **Feature 2's `ContainerScroll`** → a scroll-driven tilt reveal on `new-library.html` (`assets/js/scroll-tilt.js`), same visual effect, framer-motion replaced with a small `requestAnimationFrame` loop.
+- **Feature 3 (the "VEX" hero)** → not used as given. It's a venture-capital template (logo "VEX," "Start a Chat" button, "We back visionaries and craft ventures," an unrelated stock video URL, explicitly marked "(may not include)" in the brief) with zero connection to a library nonprofit. I kept the *mechanics* worth keeping — a full-bleed hero, a staggered character-reveal headline, a liquid-glass-style sticky nav — and rebuilt them with the library's real brand, real copy, and a real architectural rendering instead of a stock video from an unrelated company.
+
+## Book sale categories, not fake book titles
+
+The original 3D carousel component ships with specific invented book titles and real Unsplash cover images (and the brief's own instructions said to "fill image assets with Unsplash stock images you know exist"). Doing that on a real nonprofit's site would present fictional inventory as if it were real stock. **Call made:** the shelf browses real, generic used-book-sale *categories* (Fiction & Mystery, Children's & YA, Local & Delaware, etc.) instead of specific titles — genuinely how library book sales are organized (by table/category, not by tracked title), and nothing on it is fabricated.
+
+## Content taken directly from the audit and the asset repo (not invented)
+
+Everything below was confirmed either in the PDF audit or by reading the actual rendering/photo files in the `Kirans0615/newarklibarry` repo — not guessed:
+- Capital campaign name **"Imagine More"** — read off the real campaign cover graphic.
+- Architect **Quinn Evans**, in partnership with **New Castle County Libraries** — read off the renderings' own title blocks.
+- Floor/seat counts (375 first-floor seats, 177 second-floor seats, 162-seat performance hall, 100 parking spaces, specific room lists) — read directly off the real architectural floor-plan and site-plan documents, which turned out to be in the "Rendering" folder alongside the atmospheric renderings.
+- **"The Student"** as the name of the statue in the logo — confirmed via a label on the real site plan (item #11).
+- The **$38,000** figure, newsletter dates (Oct 2026 / Feb 2026 / Sep 2025 / May 2025, now correctly reverse-chronological), the **$15 membership fee**, and the PO Box/email — all taken verbatim from the audit.
+
+## PO Box conflict — resolved in favor of 5539
+
+The audit flagged two different PO Boxes on the old site: **5539** (home page, events page, board page) and **8093** (donations page only), and explicitly called 8093 the likely error. **Call made:** standardized on PO Box 5539 everywhere, per the audit's own recommendation, rather than leaving the inconsistency or guessing which is truly correct. If 8093 is actually the right one, swap it in — it's one address, repeated identically in every page's footer plus `contact.html`.
+
+## Membership: one real tier, not invented pricing
+
+Only a **$15/year** membership fee is confirmed anywhere in the source material. An earlier draft of `join.html` added invented "$25 household" and "$50 patron" tiers for a nicer-looking pricing table — caught and removed, since tier pricing wasn't given and inventing it would be exactly the kind of fabricated fact the brief said not to produce. `join.html` now offers the one real tier, plus an optional free-text "add an extra gift" field instead of fake tiers.
+
+## "Quinn Evans.jpg" was not used
+
+One asset in the repo, labeled `Photo - Quinn Evans.jpg`, turned out on inspection to be a generic stock photo of ~150 unrelated headshots (clearly a mislabeled filler image, not an actual photo of the architecture firm or a person named Quinn Evans). It's excluded from the site rather than presented as if it depicted someone real.
+
+## No social media links
+
+The audit explicitly noted the old site had none, and no real handles were supplied anywhere in the brief or repo. Rather than invent a Facebook/Instagram URL, the footer's social-icon block (`assets/css/site.css`, `.footer-social`) is built and styled but left out of every page until real links exist.
+
+## No board member names or specific meeting schedule
+
+The audit listed "board member names/photos" as content the old site was missing — meaning there was never a confirmed roster to carry forward. `board.html` describes the governance structure generically and clearly flags where a real roster, meeting schedule, and document links need to be added, rather than inventing names or a schedule.
+
+## Library hours/temporary location: deferred to New Castle County Libraries
+
+The audit flagged "hours/location of the temporary setup" as missing content the old site needed, but no temporary address was given anywhere in the source material. Rather than invent one, the site frames this correctly: **Friends of the Newark Free Library is a separate nonprofit from the library's operating staff**, so current hours and materials-return logistics are pointed at New Castle County Libraries, while the Friends site focuses on what it actually controls — fundraising, membership, events, and advocacy.
+
+## Presentation-slide chrome cropped off the renderings
+
+The architectural renderings came from what look like campaign/board presentation slides, each with a white title bar (room name + "NEWARK FREE LIBRARY" + Quinn Evans/New Castle County Libraries logos) baked across the top. Using those directly as web photography would reproduce exactly the "text baked into images" problem the audit called out on the old site's Instagram-flyer hero. **Call made:** cropped the title bars off every atmospheric rendering (the photo-style ones used in heroes/galleries) and replaced them with real HTML captions; left the two floor-plan diagrams and the site-plan diagram uncropped, since their title blocks are informational, not decorative, and the brief for `new-library.html` presents them explicitly as "the architect's own documents."
+
+## Color & type system
+
+The brand palette was sampled directly from pixel values in the real logo file (navy `#2d3591`, green `#78b042`) and the real campaign cover graphic (gold `#e09a2e`), then contrast-checked against WCAG AA — true green fails as text-on-white (2.6:1) and is used decoratively only; a darkened green (`#4a7a26`, 5.1:1) carries text/button duty instead. Typefaces (Fraunces for display, Public Sans for body/UI) were chosen deliberately to avoid the generic "warm-cream-serif" AI-site look while still fitting a literary, civic nonprofit — not supplied by the brief, so this is a design judgment call, not a sourced fact.
+
+## QA caveat: mobile viewport screenshots
+
+The automated browser tool's window-resize didn't reflect in screenshots in this environment (it reported success but kept rendering at desktop width), so true mobile layout wasn't visually screenshotted end-to-end. All responsive behavior (nav collapse at 900px, grid collapses at 860/800/760px, etc.) was verified by code review of the actual media queries in `assets/css/site.css`, which use ordinary, conservative breakpoints — but a manual check on a real phone before launch is worth doing.
+
+## Pages built beyond the brief's explicit list
+
+Added `join-give.html` as a short hub page distinguishing membership from capital-campaign giving — the audit specifically called out the old site's CTAs as "overlapping asks with no clear primary action per page," so membership and campaign giving were deliberately split into two single-purpose pages (`join.html`, `donate.html`) rather than one page asking for both. Also added `404.html`, `robots.txt`, and `sitemap.xml`, none of which existed before, per the brief's "add whatever a modern nonprofit site should have."
+
+## Second animation pass: GSAP + a hybrid React/Framer Motion island, not a framework rewrite
+
+A later request asked for "advanced animations and modern features" using Framer Motion, explicitly accepting a hybrid approach rather than converting the whole static site to React. **Call made:**
+- **Scroll reveals/parallax/magnetic buttons/card tilt/scroll-progress bar** — added to `assets/js/site.js` and `assets/css/site.css`, driven by GSAP + ScrollTrigger loaded from cdnjs on every page. `initReveal()` still falls back to the original plain-JS `IntersectionObserver` version (same visual result, no stagger) if the CDN doesn't load — same "nothing here is a hard dependency" posture as the rest of the site.
+- **Page transitions** — a native `@view-transition { navigation: auto; }` CSS rule (`site.css`) instead of a JS router hack; it's a no-op progressive enhancement in browsers that don't support it yet.
+- **React + Framer Motion** — isolated to `assets/js/react-islands.js`, loaded as a plain ES module via an import map (`index.html` `<head>`, esm.sh, no bundler). Scope kept deliberately narrow and safe for a static site with no build step:
+  - The homepage stat counters ($38,000+, 552, 2) are genuine React components (`createRoot`, hooks) that count up on scroll into view. The static numbers stay in the HTML as written; React only replaces that text *if* the module successfully loads, so a CDN failure degrades to the plain static numbers, never a blank stat.
+  - The hero's kicker/lede/buttons use Framer Motion's standalone `animate()` (the non-React "mini" API) directly on the existing elements, rather than a React component replacing the hero markup — same reasoning: progressive enhancement over the real content, not a replacement for it. The headline itself keeps the site's existing per-letter `char-reveal` effect rather than doubling up two entrance animations on the same element.
+
+## Reused the existing book-shelf carousel on the homepage instead of the pasted 3D-carousel component
+
+A follow-up request pasted a React/shadcn/Tailwind "3D Book Carousel" component (`cue-3d-book-carousel-reading-mode.tsx`) and asked for "a feature like this" on the homepage. That component assumes a Next.js/shadcn/Tailwind/TypeScript project this site deliberately isn't (see the tech-stack decision above), ships fictional book titles, and points at real book-cover images pulled from an unrelated third-party design-kit CDN. **Call made:** rather than re-doing that same "no React, no invented titles/cover images" judgment call a second time, the homepage reuses the *existing* `assets/js/book-shelf.js` / `.shelf-*` CSS built for `book-sales.html` — same accessible, reduced-motion-aware, keyboard-operable 3D carousel, same real category data, just a second mount point (`<div data-book-shelf>` in a new "Peek at the book sale" section) and no new code.

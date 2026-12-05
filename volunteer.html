@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-nav-open="false">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer | Friends of the Newark Free Library</title>
+<meta name="description" content="Volunteer with Friends of the Newark Free Library — help at concerts, the book sale, the Halloween Parade, and more. No experience required.">
+<link rel="canonical" href="https://friendsofthenewarkfreelibrary.org/volunteer.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/images/icons/logo-color.png" alt="Friends of the Newark Free Library" width="160" height="73">
+    </a>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="new-library.html">The New Library</a>
+      <a href="events.html">Events</a>
+      <a href="book-sales.html">Book Sales</a>
+      <a href="volunteer.html" aria-current="page">Volunteer</a>
+      <a href="join-give.html">Join &amp; Give</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="donate.html">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-scrim"></div>
+</header>
+
+<main id="main">
+
+  <section class="page-header">
+    <div class="page-header-media"><img src="assets/images/photos/halloween-parade.jpg" alt="" aria-hidden="true"></div>
+    <div class="page-header-scrim"></div>
+    <div class="wrap">
+      <p class="eyebrow">No experience required</p>
+      <h1>Volunteer with us.</h1>
+      <p class="lede">The Friends run entirely on volunteers — a few hours at a concert or the book sale table makes a real difference.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--green-deep)">Where we need help</p>
+      <h2>A few ways to pitch in.</h2>
+      <div class="card-row reveal">
+        <article class="event-card">
+          <p class="event-date">Seasonal</p>
+          <h3>Help at music events</h3>
+          <p>Set-up, greeting, and tear-down at our concert series — a favorite shift for music fans.</p>
+        </article>
+        <article class="event-card">
+          <p class="event-date">A few times a year</p>
+          <h3>Book sale crew</h3>
+          <p>Sort donations, staff tables, and help with the setup and breakdown of each sale.</p>
+        </article>
+        <article class="event-card">
+          <p class="event-date">October &amp; community days</p>
+          <h3>Parades &amp; outreach</h3>
+          <p>March with us in the Halloween Parade or help hand out free books at community events.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="background:var(--paper-warm); border-block:1px solid var(--line);">
+    <div class="wrap" style="max-width:720px;">
+      <h2>Tell us about yourself.</h2>
+      <p class="lede">This goes straight to our volunteer coordinator — no account needed.</p>
+      <form id="volunteer-form" class="form-stub" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="v-name">Full name</label>
+            <input id="v-name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="v-email">Email</label>
+            <input id="v-email" name="email" type="email" required autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="v-phone">Phone <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+          <input id="v-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <fieldset>
+          <legend>I'd like to help with</legend>
+          <div class="check-row"><input type="checkbox" id="v-music" name="interests" value="music-events"><label for="v-music">Music &amp; concert events</label></div>
+          <div class="check-row"><input type="checkbox" id="v-books" name="interests" value="book-sale"><label for="v-books">Book sale</label></div>
+          <div class="check-row"><input type="checkbox" id="v-parade" name="interests" value="parade-outreach"><label for="v-parade">Parades &amp; community outreach</label></div>
+          <div class="check-row"><input type="checkbox" id="v-board" name="interests" value="board-committee"><label for="v-board">Board or committee service</label></div>
+        </fieldset>
+        <div class="field">
+          <label for="v-notes">Anything else we should know? <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+          <textarea id="v-notes" name="notes" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send my info</button>
+        <p id="volunteer-status" class="newsletter-status" aria-live="polite"></p>
+      </form>
+      <p class="form-note" style="margin-top:1.5rem;"><strong>Setup note:</strong> this form is a working front end with no backend yet — see <code>README.md</code> for how to connect it (Formspree, a mail service, or a Google Sheet) in a few minutes.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/icons/logo-color.png" alt="Friends of the Newark Free Library" style="filter:brightness(0) invert(1);">
+        <p>An all-volunteer nonprofit supporting the Newark Free Library with funding, programs, and advocacy.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li>PO Box 5539<br>Newark, DE 19714</li>
+          <li><a href="mailto:friendsofnewarkfreelibrary@gmail.com">friendsofnewarkfreelibrary@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="join.html">Become a member</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="book-sales.html">Book sales</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="new-library.html">The new library</a></li>
+          <li><a href="board.html">Board &amp; bylaws</a></li>
+          <li><a href="news.html">News &amp; newsletters</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Friends of the Newark Free Library. A 501(c)(3) nonprofit.</p>
+      <p><a href="contact.html">Accessibility &amp; feedback</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
