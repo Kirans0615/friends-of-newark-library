@@ -519,6 +519,27 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 }
 
 /* ============================================================
+   Check list (plain-language bullet lists — "what we do", etc.)
+   ============================================================ */
+.check-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.7em; }
+.check-list li { position: relative; padding-left: 1.6em; }
+.check-list li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.45em;
+  width: 0.9em; height: 0.9em;
+  border-radius: 999px;
+  background: var(--green-deep);
+}
+.check-list li::after {
+  content: "";
+  position: absolute; left: 0.22em; top: 0.62em;
+  width: 0.45em; height: 0.25em;
+  border-left: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  transform: rotate(-45deg);
+}
+
+/* ============================================================
    Gallery (new-library.html renderings)
    ============================================================ */
 .gallery {

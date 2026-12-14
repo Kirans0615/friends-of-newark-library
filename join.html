@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Become a Member | Friends of the Newark Free Library</title>
-<meta name="description" content="Join Friends of the Newark Free Library for $15 a year and help fund programs, book sales, and the new library campaign.">
-<link rel="canonical" href="https://friendsofthenewarkfreelibrary.org/join.html">
+<title>Become a Friend | Friends of the Newark Free Library</title>
+<meta name="description" content="Become a Friend of the Newark Free Library — membership levels from a free student rate to Life Membership, funding programs, book sales, and advocacy.">
+<link rel="canonical" href="https://friendsofthenewarkfreelibrary.com/join.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
 <link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
@@ -24,16 +24,14 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="new-library.html">The New Library</a>
-      <a href="events.html">Events</a>
-      <a href="book-sales.html">Book Sales</a>
+      <a href="about.html#what-we-do">What We Do</a>
+      <a href="donate.html">Support Us</a>
       <a href="volunteer.html">Volunteer</a>
-      <a href="join-give.html" aria-current="page">Join &amp; Give</a>
-      <a href="news.html">News</a>
+      <a href="join.html" aria-current="page">Membership</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="donate.html">Donate</a>
+      <a class="btn btn-primary" href="donate.html">Support Us</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -46,9 +44,9 @@
 
   <section class="page-header no-media">
     <div class="wrap">
-      <p class="eyebrow">Annual membership</p>
-      <h1>Join the Friends.</h1>
-      <p class="lede">$15 a year funds programs the library's budget can't — and gives you a vote in how the Friends operate.</p>
+      <p class="eyebrow">Membership</p>
+      <h1>Become a Friend.</h1>
+      <p class="lede">As a Friend of the Newark Free Library, you'll receive our newsletter throughout the year, plus a vote in how we operate — choose the membership level that's right for you.</p>
     </div>
   </section>
 
@@ -68,16 +66,26 @@
             <input id="j-email" name="email" type="email" required autocomplete="email">
           </div>
         </div>
-        <div class="field">
-          <label for="j-address">Mailing address <span style="font-weight:400;color:var(--ink-soft);">(optional, for our newsletter by mail)</span></label>
-          <input id="j-address" name="address" type="text" autocomplete="street-address">
+        <div class="field-row">
+          <div class="field">
+            <label for="j-address">Mailing address</label>
+            <input id="j-address" name="address" type="text" autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="j-phone">Phone <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+            <input id="j-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
         </div>
         <fieldset>
-          <legend>Membership</legend>
-          <div class="radio-row"><input type="radio" id="m-individual" name="level" value="individual" checked><label for="m-individual">Annual membership — $15/year</label></div>
+          <legend>Membership level</legend>
+          <div class="radio-row"><input type="radio" id="m-student" name="level" value="student"><label for="m-student"><strong>Student</strong> — Free</label></div>
+          <div class="radio-row"><input type="radio" id="m-individual" name="level" value="individual" checked><label for="m-individual"><strong>Individual</strong> — $15/year</label></div>
+          <div class="radio-row"><input type="radio" id="m-family" name="level" value="family"><label for="m-family"><strong>Family</strong> — $25/year</label></div>
+          <div class="radio-row"><input type="radio" id="m-business" name="level" value="business"><label for="m-business"><strong>Business/Civic Organization</strong> — contact us for rates</label></div>
+          <div class="radio-row"><input type="radio" id="m-life" name="level" value="life"><label for="m-life"><strong>Life Member</strong> — $500</label></div>
         </fieldset>
         <div class="field">
-          <label for="j-extra">Add an extra gift to the Imagine More campaign <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+          <label for="j-extra">Add an extra gift to the Library Campaign <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
           <input id="j-extra" name="extra" type="text" inputmode="decimal" placeholder="$0">
         </div>
         <div class="check-row">
@@ -88,7 +96,8 @@
         <button class="btn btn-primary" type="submit">Continue to payment</button>
         <p id="join-status" class="newsletter-status" aria-live="polite"></p>
       </form>
-      <p class="form-note" style="margin-top:1.5rem;"><strong>Setup note:</strong> wire this form's submit handler to redirect to your Zeffy membership page (with these values pre-filled via query string, or collected again on Zeffy) — see <code>README.md</code>.</p>
+      <p class="form-note" style="margin-top:1.5rem;">Prefer to join by mail? Send a completed form to: Friends of the Newark Free Library, P.O. Box 5539, Newark, DE 19714.</p>
+      <p class="form-note" style="margin-top:0.75rem;"><strong>Setup note:</strong> wire this form's submit handler to redirect to your Zeffy membership page (with these values pre-filled via query string, or collected again on Zeffy) — see <code>README.md</code>.</p>
     </div>
   </section>
 
@@ -102,28 +111,32 @@
         <p>An all-volunteer nonprofit supporting the Newark Free Library with funding, programs, and advocacy.</p>
       </div>
       <div class="footer-col">
-        <h4>Visit</h4>
+        <h4>Connect</h4>
         <ul>
+          <li><a href="https://friendsofthenewarkfreelibrary.com/">friendsofthenewarkfreelibrary.com</a></li>
+          <li><a href="https://facebook.com/FNFLib">facebook.com/FNFLib</a></li>
+          <li><a href="mailto:FriendsofNewarkFreeLibrary@gmail.com">FriendsofNewarkFreeLibrary@gmail.com</a></li>
           <li>PO Box 5539<br>Newark, DE 19714</li>
-          <li><a href="mailto:friendsofnewarkfreelibrary@gmail.com">friendsofnewarkfreelibrary@gmail.com</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Get involved</h4>
+        <h4>Get Involved</h4>
         <ul>
-          <li><a href="join.html">Become a member</a></li>
-          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Become a Friend</a></li>
+          <li><a href="donate.html">Support Us</a></li>
           <li><a href="volunteer.html">Volunteer</a></li>
-          <li><a href="book-sales.html">Book sales</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Organization</h4>
+        <h4>Explore</h4>
         <ul>
           <li><a href="about.html">About</a></li>
-          <li><a href="new-library.html">The new library</a></li>
-          <li><a href="board.html">Board &amp; bylaws</a></li>
-          <li><a href="news.html">News &amp; newsletters</a></li>
+          <li><a href="about.html#what-we-do">What We Do</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="book-sales.html">Book Sales</a></li>
+          <li><a href="news.html">News &amp; Newsletters</a></li>
+          <li><a href="new-library.html">The New Library</a></li>
+          <li><a href="board.html">Board &amp; Bylaws</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>

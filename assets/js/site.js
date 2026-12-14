@@ -244,7 +244,8 @@
     initStubForm("#newsletter-form", "#newsletter-status", "Thanks — you're on the list. Watch your inbox for our next newsletter.");
     initStubForm("#volunteer-form", "#volunteer-status", "Thank you! A Friends volunteer coordinator will reach out within a week.");
     initStubForm("#join-form", "#join-status", "Welcome to the Friends! You'll receive a confirmation and payment link by email.");
-    initStubForm("#donate-form", "#donate-status", "Thank you for your generosity — you'll be redirected to our secure giving page.");
+    initStubForm("#campaign-form", "#campaign-status", "Thank you for supporting the Library Campaign — you'll be redirected to our secure giving page.");
+    initStubForm("#annual-form", "#annual-status", "Thank you for your Annual Appeal gift — you'll be redirected to our secure giving page.");
     initStubForm("#contact-form", "#contact-status", "Message sent. We usually reply within 2–3 business days.");
   });
 })();

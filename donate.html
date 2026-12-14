@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Donate | Friends of the Newark Free Library</title>
-<meta name="description" content="Give to the Imagine More capital campaign for Newark's new library, or support the Friends' annual fund — every gift counts.">
-<link rel="canonical" href="https://friendsofthenewarkfreelibrary.org/donate.html">
+<title>Support Us | Friends of the Newark Free Library</title>
+<meta name="description" content="Two separate ways to give: the Library Campaign raising $1.2 million for Newark's new library building, and the Annual Appeal that funds year-round programs.">
+<link rel="canonical" href="https://friendsofthenewarkfreelibrary.com/donate.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
 <link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
@@ -24,16 +24,14 @@
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary">
       <a href="about.html">About</a>
-      <a href="new-library.html">The New Library</a>
-      <a href="events.html">Events</a>
-      <a href="book-sales.html">Book Sales</a>
+      <a href="about.html#what-we-do">What We Do</a>
+      <a href="donate.html" aria-current="page">Support Us</a>
       <a href="volunteer.html">Volunteer</a>
-      <a href="join-give.html" aria-current="page">Join &amp; Give</a>
-      <a href="news.html">News</a>
+      <a href="join.html">Membership</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="donate.html" aria-current="page">Donate</a>
+      <a class="btn btn-primary" href="donate.html" aria-current="page">Support Us</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
@@ -48,55 +46,89 @@
     <div class="page-header-media"><img src="assets/images/renderings/plaza.jpg" alt="" aria-hidden="true"></div>
     <div class="page-header-scrim"></div>
     <div class="wrap">
-      <p class="eyebrow">Imagine More</p>
-      <h1>Give to the new library.</h1>
-      <p class="lede">More than $38,000 has come from neighbors so far. Gifts of every size go toward Newark's share of its new home, designed by Quinn Evans with New Castle County Libraries.</p>
+      <p class="eyebrow">Support Us</p>
+      <h1>Two ways to give.</h1>
+      <p class="lede">The Library Campaign and the Annual Appeal are two separate efforts — the Campaign is a one-time capital drive for our new building, and the Annual Appeal is our recurring, year-round fundraising drive. A gift to one doesn't count toward the other.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap" style="max-width:720px;">
-      <fieldset style="border:none; padding:0; margin-bottom:2rem;">
-        <legend class="visually-hidden">Choose where your gift goes</legend>
-        <div class="radio-row" style="font-size:var(--step-base); margin-bottom:0.9em;">
-          <input type="radio" id="d-campaign" name="fund" value="capital-campaign" checked>
-          <label for="d-campaign"><strong>Imagine More capital campaign</strong> — toward the new building</label>
-        </div>
-        <div class="radio-row" style="font-size:var(--step-base);">
-          <input type="radio" id="d-annual" name="fund" value="annual-fund">
-          <label for="d-annual"><strong>Annual fund</strong> — toward year-round programs and book sales</label>
-        </div>
-      </fieldset>
+    <div class="wrap two-col" style="align-items:stretch;">
 
-      <form id="donate-form" class="form-stub" novalidate>
-        <div class="field">
-          <label for="d-amount">Gift amount</label>
-          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-            <button type="button" class="btn btn-outline" data-amount="25">$25</button>
-            <button type="button" class="btn btn-outline" data-amount="50">$50</button>
-            <button type="button" class="btn btn-outline" data-amount="100">$100</button>
-            <button type="button" class="btn btn-outline" data-amount="250">$250</button>
-          </div>
-          <input id="d-amount" name="amount" type="text" inputmode="decimal" placeholder="Other amount" required>
+      <div id="campaign" style="border:1px solid var(--line); border-radius:var(--radius-md); padding:clamp(1.5rem,4vw,2.5rem); background:var(--white); display:flex; flex-direction:column;">
+        <p class="eyebrow" style="color:var(--gold)">The Library Campaign</p>
+        <h2>A new library building for Newark.</h2>
+        <p style="color:var(--ink-soft);">A capital campaign raising $1.2 million toward Newark's brand-new library — designed by Quinn Evans with New Castle County Libraries. This is a one-time building fund, separate from our year-round operating budget.</p>
+        <div style="margin:1.25rem 0 1.5rem;">
+          <div class="stat-value" style="font-family:var(--font-display); font-size:var(--step-xl); color:var(--navy);">$38,000+ <span style="font-size:var(--step-sm); font-weight:400; color:var(--ink-soft);">raised toward $1.2M</span></div>
+          <div class="progress-track" style="background:var(--paper-warm);"><div class="progress-fill" data-pct="3"></div></div>
         </div>
-        <div class="check-row">
-          <input type="checkbox" id="d-recurring" name="recurring">
-          <label for="d-recurring">Make this a monthly gift</label>
-        </div>
-        <div class="field-row" style="margin-top:1.25rem;">
+
+        <form id="campaign-form" class="form-stub" novalidate style="margin-top:auto;">
           <div class="field">
-            <label for="d-name">Full name</label>
-            <input id="d-name" name="name" type="text" required autocomplete="name">
+            <label for="dc-amount">Gift amount</label>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-outline" data-amount="25">$25</button>
+              <button type="button" class="btn btn-outline" data-amount="100">$100</button>
+              <button type="button" class="btn btn-outline" data-amount="500">$500</button>
+            </div>
+            <input id="dc-amount" name="amount" type="text" inputmode="decimal" placeholder="Other amount" required>
           </div>
-          <div class="field">
-            <label for="d-email">Email</label>
-            <input id="d-email" name="email" type="email" required autocomplete="email">
+          <div class="field-row" style="margin-top:1rem;">
+            <div class="field">
+              <label for="dc-name">Full name</label>
+              <input id="dc-name" name="name" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="dc-email">Email</label>
+              <input id="dc-email" name="email" type="email" required autocomplete="email">
+            </div>
           </div>
+          <button class="btn btn-gold" type="submit" style="width:100%; justify-content:center; font-size:1rem; padding:1em; margin-top:0.5rem;">Support the Campaign</button>
+          <p id="campaign-status" class="newsletter-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="annual-appeal" style="border:1px solid var(--line); border-radius:var(--radius-md); padding:clamp(1.5rem,4vw,2.5rem); background:var(--white); display:flex; flex-direction:column;">
+        <p class="eyebrow" style="color:var(--green-deep)">Annual Appeal</p>
+        <h2>Keep our year-round programs going.</h2>
+        <p style="color:var(--ink-soft);">Our board's recurring yearly fundraising drive — it sustains the day-to-day programs the library's public budget doesn't cover: book sales, author events, storytime, and the music program, every year, regardless of the Campaign.</p>
+        <div style="margin:1.25rem 0 1.5rem;">
+          <p style="margin:0; font-size:var(--step-sm); color:var(--ink-soft);">Every gift goes directly to this year's operating programs — not the building fund.</p>
         </div>
-        <button class="btn btn-gold" type="submit" style="width:100%; justify-content:center; font-size:1rem; padding:1em;">Continue to secure giving page</button>
-        <p id="donate-status" class="newsletter-status" aria-live="polite"></p>
-      </form>
-      <p class="form-note" style="margin-top:1.5rem;"><strong>Setup note:</strong> donations are processed by Zeffy (no platform fee) in an embedded flow on the real site. This page is a styled, branded intake step — see <code>README.md</code> for wiring it to your Zeffy campaign and fund IDs.</p>
+
+        <form id="annual-form" class="form-stub" novalidate style="margin-top:auto;">
+          <div class="field">
+            <label for="da-amount">Gift amount</label>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-outline" data-amount="25">$25</button>
+              <button type="button" class="btn btn-outline" data-amount="50">$50</button>
+              <button type="button" class="btn btn-outline" data-amount="100">$100</button>
+            </div>
+            <input id="da-amount" name="amount" type="text" inputmode="decimal" placeholder="Other amount" required>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="da-recurring" name="recurring">
+            <label for="da-recurring">Make this a monthly gift</label>
+          </div>
+          <div class="field-row" style="margin-top:1rem;">
+            <div class="field">
+              <label for="da-name">Full name</label>
+              <input id="da-name" name="name" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="da-email">Email</label>
+              <input id="da-email" name="email" type="email" required autocomplete="email">
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center; font-size:1rem; padding:1em; margin-top:0.5rem;">Give to the Annual Appeal</button>
+          <p id="annual-status" class="newsletter-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+    <div class="wrap">
+      <p class="form-note" style="margin-top:1.5rem;"><strong>Setup note:</strong> both gifts are processed by Zeffy (no platform fee) in an embedded flow on the real site, as two separate Zeffy campaigns/fund IDs so Campaign and Annual Appeal totals are never combined. These cards are styled, branded intake steps — see <code>README.md</code> for wiring each to its own Zeffy page.</p>
     </div>
   </section>
 
@@ -110,28 +142,32 @@
         <p>An all-volunteer nonprofit supporting the Newark Free Library with funding, programs, and advocacy.</p>
       </div>
       <div class="footer-col">
-        <h4>Visit</h4>
+        <h4>Connect</h4>
         <ul>
+          <li><a href="https://friendsofthenewarkfreelibrary.com/">friendsofthenewarkfreelibrary.com</a></li>
+          <li><a href="https://facebook.com/FNFLib">facebook.com/FNFLib</a></li>
+          <li><a href="mailto:FriendsofNewarkFreeLibrary@gmail.com">FriendsofNewarkFreeLibrary@gmail.com</a></li>
           <li>PO Box 5539<br>Newark, DE 19714</li>
-          <li><a href="mailto:friendsofnewarkfreelibrary@gmail.com">friendsofnewarkfreelibrary@gmail.com</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Get involved</h4>
+        <h4>Get Involved</h4>
         <ul>
-          <li><a href="join.html">Become a member</a></li>
-          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Become a Friend</a></li>
+          <li><a href="donate.html">Support Us</a></li>
           <li><a href="volunteer.html">Volunteer</a></li>
-          <li><a href="book-sales.html">Book sales</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Organization</h4>
+        <h4>Explore</h4>
         <ul>
           <li><a href="about.html">About</a></li>
-          <li><a href="new-library.html">The new library</a></li>
-          <li><a href="board.html">Board &amp; bylaws</a></li>
-          <li><a href="news.html">News &amp; newsletters</a></li>
+          <li><a href="about.html#what-we-do">What We Do</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="book-sales.html">Book Sales</a></li>
+          <li><a href="news.html">News &amp; Newsletters</a></li>
+          <li><a href="new-library.html">The New Library</a></li>
+          <li><a href="board.html">Board &amp; Bylaws</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -149,8 +185,10 @@
 <script>
   document.querySelectorAll('[data-amount]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.getElementById('d-amount').value = btn.dataset.amount;
-      document.querySelectorAll('[data-amount]').forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-outline'); });
+      var form = btn.closest('form');
+      if (!form) return;
+      form.querySelector('input[name="amount"]').value = btn.dataset.amount;
+      form.querySelectorAll('[data-amount]').forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-outline'); });
       btn.classList.remove('btn-outline'); btn.classList.add('btn-primary');
     });
   });

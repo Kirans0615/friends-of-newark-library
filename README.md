@@ -20,9 +20,8 @@ or `npx serve`, or just open `index.html` directly in a browser (everything exce
 
 Upload the contents of this `site/` folder to any static host — GitHub Pages, Netlify, Vercel, Cloudflare Pages, or traditional hosting. There is nothing to build or install. Point your domain's DNS/host settings at wherever you upload it, same as any static site.
 
-**Before you go live**, update:
-- The `<link rel="canonical">` and Open Graph URLs in every page's `<head>` — they currently point at `https://friendsofthenewarkfreelibrary.org/`, a placeholder domain. Swap in your real domain everywhere (a find-and-replace across all `.html` files).
-- `sitemap.xml` and `robots.txt` — same domain swap.
+**Before you go live**, double-check:
+- Every page's canonical/Open Graph URLs, `sitemap.xml`, and `robots.txt` now point at the real domain, `https://friendsofthenewarkfreelibrary.com/` — confirm DNS is pointed here before removing any placeholder you were using elsewhere.
 
 ## Project structure
 
@@ -63,8 +62,11 @@ Flagged in-page as well, but collected here:
 - **Board member names/photos** (`board.html`) — the old site never listed any; add your current roster.
 - **Bylaws & strategic plan PDFs** (`board.html`) — link placeholders are ready, just point them at real files.
 - **Newsletter PDFs** (`news.html`) — four real dates are listed (Oct 2026, Feb 2026, Sep 2025, May 2025, correctly reverse-chronological this time); link each to its actual file.
-- **Social media links** — the audit found none on the old site, so none are invented here. Add them to the footer in `assets/css/site.css`'s `.footer-social` block (already styled, just unused) once you have real URLs.
 - **Temporary library location/hours** during construction — the site intentionally points visitors to New Castle County Libraries for this rather than guessing, since the Friends group doesn't run library operations.
+- **Newsletter frequency** (`join.html`) — the brochure left this blank; copy currently avoids stating a specific number of issues per year.
+- **Business/Civic Organization membership rate** (`join.html`) — shown as "contact us for rates" until a real number is confirmed.
+- **Current campaign total** (`index.html`, `donate.html`, `new-library.html`) — the $38,000+ figure is carried over from the original audit, not re-confirmed against the brochure; update it to the current total before launch.
+- **Zeffy fund IDs for the Library Campaign and Annual Appeal** (`donate.html`) — the two giving cards are now fully separate forms; make sure they're wired to two distinct Zeffy campaigns so the totals are never combined.
 - **Zeffy embed codes** for events, donations, and membership (see "Forms" above).
 
 ## Accessibility & performance notes
