@@ -1,7 +1,7 @@
 /*
  * Friends of the Newark Free Library — shared site behavior.
  * No build step, no dependencies. Respects prefers-reduced-motion
- * throughout. Form handlers are documented stubs (see README.md).
+ * throughout. Form wiring lives in the SITE config below (see README.md).
  */
 (function () {
   "use strict";
@@ -14,25 +14,49 @@
     var scrim = document.querySelector(".nav-scrim");
     if (!toggle) return;
 
-    function closeNav() {
+    var nav = document.getElementById("primary-nav");
+    var mobile = window.matchMedia("(max-width: 900px)");
+
+    function isOpen() { return document.documentElement.getAttribute("data-nav-open") === "true"; }
+    function closeNav(returnFocus) {
+      if (!isOpen()) return;
       document.documentElement.setAttribute("data-nav-open", "false");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+      if (returnFocus) toggle.focus();
     }
     function openNav() {
       document.documentElement.setAttribute("data-nav-open", "true");
       toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close menu");
+      var first = nav && nav.querySelector("a");
+      if (first) setTimeout(function () { first.focus(); }, 50);
     }
 
     toggle.addEventListener("click", function () {
-      var isOpen = document.documentElement.getAttribute("data-nav-open") === "true";
-      if (isOpen) closeNav(); else openNav();
+      if (isOpen()) closeNav(false); else openNav();
     });
-    if (scrim) scrim.addEventListener("click", closeNav);
+    if (scrim) scrim.addEventListener("click", function () { closeNav(true); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeNav();
+      if (e.key === "Escape" && isOpen()) closeNav(true);
+      // Keep Tab inside the open drawer (links + the close button).
+      if (e.key === "Tab" && isOpen() && mobile.matches && nav) {
+        var items = Array.prototype.slice.call(nav.querySelectorAll("a")).concat([toggle]);
+        var firstEl = items[0], lastEl = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
+      }
     });
-    document.querySelectorAll(".primary-nav a").forEach(function (link) {
-      link.addEventListener("click", closeNav);
+    if (nav) nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { closeNav(false); });
+    });
+    mobile.addEventListener("change", function (e) { if (!e.matches) closeNav(false); });
+
+    // Mark the current page in the nav.
+    var here = location.pathname.split("/").pop() || "index.html";
+    if (nav) nav.querySelectorAll("a").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (href === here && !a.hasAttribute("aria-current")) a.setAttribute("aria-current", "page");
     });
   }
 
@@ -205,29 +229,172 @@
     });
   }
 
-  /* ---------- Form stubs ----------
-   * These forms have no backend yet. Submission is intercepted,
-   * validated client-side, and shown as a success state so the
-   * UX is complete end-to-end. See README.md "Forms" section for
-   * how to wire each one to Zeffy, a mail service, or a Google Sheet.
+  /* ---------- Forms ----------
+   * Every form submits somewhere real:
+   *  - Giving and membership forms redirect to the matching Zeffy page.
+   *  - Volunteer, contact, and newsletter forms POST to a form endpoint
+   *    (e.g. Formspree) and show a confirmation only after it succeeds.
+   * Any URL left blank below falls back to an honest alternative: the
+   * visitor's email app opens with their details filled in (they press
+   * Send), or, for gifts, clear mail-a-check / email-us instructions.
+   * Nothing ever shows "sent" unless it really was.
    */
-  function initStubForm(formSelector, statusSelector, successMessage) {
+  var SITE = {
+    email: "FriendsofNewarkFreeLibrary@gmail.com",
+    mailingAddress: "Friends of the Newark Free Library, PO Box 5539, Newark, DE 19714",
+    // Paste each Zeffy page URL here once it exists (three separate pages so
+    // Library Campaign and Annual Appeal totals are never combined).
+    zeffy: {
+      campaign: "",
+      annual: "",
+      membership: ""
+    },
+    // Form endpoints that accept a POST and reply with JSON
+    // (e.g. "https://formspree.io/f/xxxxxxx").
+    endpoints: {
+      volunteer: "",
+      contact: "",
+      newsletter: ""
+    }
+  };
+
+  function setStatus(status, state, html) {
+    if (!status) return;
+    status.setAttribute("role", "status");
+    status.setAttribute("data-state", state);
+    status.innerHTML = html;
+  }
+
+  function emailLink(subject, body) {
+    var href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) +
+      (body ? "&body=" + encodeURIComponent(body) : "");
+    return href;
+  }
+
+  function labelFor(form, input) {
+    var label = input.id ? form.querySelector('label[for="' + input.id + '"]') : null;
+    if (input.type === "radio") {
+      var fs = input.closest("fieldset");
+      var legend = fs && fs.querySelector("legend");
+      return legend ? legend.textContent.trim() : input.name;
+    }
+    if (input.type === "checkbox" && input.closest("fieldset")) {
+      var lg = input.closest("fieldset").querySelector("legend");
+      return lg ? lg.textContent.trim() : input.name;
+    }
+    if (!label) return input.name;
+    return label.childNodes[0] ? label.childNodes[0].textContent.trim() : label.textContent.trim();
+  }
+
+  // Human-readable summary of the form, used as the fallback email body.
+  function summarize(form) {
+    var rows = [];
+    var groups = {};
+    form.querySelectorAll("input, select, textarea").forEach(function (el) {
+      if (!el.name || el.type === "submit" || el.type === "button") return;
+      var key = labelFor(form, el);
+      var value;
+      if (el.type === "radio" || el.type === "checkbox") {
+        if (!el.checked) return;
+        var lab = form.querySelector('label[for="' + el.id + '"]');
+        value = lab ? lab.textContent.trim() : el.value;
+        if (el.type === "checkbox" && !el.closest("fieldset")) value = "Yes";
+      } else {
+        value = (el.value || "").trim();
+        if (!value) return;
+      }
+      if (groups[key]) { groups[key].push(value); return; }
+      groups[key] = [value];
+      rows.push(key);
+    });
+    return rows.map(function (k) { return k.replace(/:\s*$/, "") + ": " + groups[k].join("; "); }).join("\n");
+  }
+
+  function validate(form) {
+    var amount = form.querySelector('input[name="amount"]');
+    if (amount) {
+      var n = parseFloat(String(amount.value).replace(/[$,\s]/g, ""));
+      amount.setCustomValidity(isFinite(n) && n > 0 ? "" : "Please enter a gift amount, e.g. 50.");
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return false; }
+    return true;
+  }
+
+  function mailtoFallback(form, status, subject, extraHtml) {
+    var href = emailLink(subject, summarize(form));
+    window.location.href = href;
+    setStatus(status, "info",
+      "Your email app should open with a message to us already filled in &mdash; press <strong>Send</strong> to finish. " +
+      "Nothing opened? Email us at <a href=\"" + href + "\">" + SITE.email + "</a>." + (extraHtml || ""));
+  }
+
+  // Volunteer, contact, newsletter: POST to an endpoint, else email fallback.
+  function initEndpointForm(formSelector, statusSelector, key, subject, successMessage) {
     var form = document.querySelector(formSelector);
     if (!form) return;
     var status = document.querySelector(statusSelector);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (!validate(form)) return;
+      var endpoint = SITE.endpoints[key];
+      if (!endpoint) { mailtoFallback(form, status, subject); return; }
+      var button = form.querySelector('[type="submit"]');
+      if (button) button.disabled = true;
+      setStatus(status, "info", "Sending&hellip;");
+      var data = new FormData(form);
+      data.append("_subject", subject);
+      fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          setStatus(status, "ok", successMessage);
+          form.reset();
+        })
+        .catch(function () {
+          mailtoFallback(form, status, subject);
+        })
+        .then(function () { if (button) button.disabled = false; });
+    });
+  }
+
+  // Giving & membership: redirect to the matching Zeffy page.
+  function initGivingForm(formSelector, statusSelector, key, subject, noUrlHtml, useMailto) {
+    var form = document.querySelector(formSelector);
+    if (!form) return;
+    var status = document.querySelector(statusSelector);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate(form)) return;
+      var url = SITE.zeffy[key];
+      if (url) {
+        setStatus(status, "info", "Taking you to our secure Zeffy page to finish&hellip;");
+        window.location.href = url;
         return;
       }
-      if (status) {
-        status.textContent = successMessage;
-        status.setAttribute("data-state", "ok");
-        status.setAttribute("role", "status");
-      }
-      form.reset();
+      if (useMailto) { mailtoFallback(form, status, subject, " " + noUrlHtml); return; }
+      setStatus(status, "info", noUrlHtml.replace("{{mailto}}", emailLink(subject, summarize(form))));
     });
+  }
+
+  var checkTo = "a check payable to <strong>Friends of the Newark Free Library</strong> to PO Box 5539, Newark, DE 19714";
+  var mailCheck = "In the meantime, you can mail " + checkTo + ".";
+
+  function initForms() {
+    initEndpointForm("#newsletter-form", "#newsletter-status", "newsletter", "Newsletter signup",
+      "Thanks &mdash; you're on the list. Watch your inbox for our next newsletter.");
+    initEndpointForm("#newsletter-form-2", "#news-status", "newsletter", "Newsletter signup",
+      "Thanks &mdash; you're on the list. Watch your inbox for our next newsletter.");
+    initEndpointForm("#volunteer-form", "#volunteer-status", "volunteer", "Volunteer interest",
+      "Thank you! A Friends volunteer will be in touch soon.");
+    initEndpointForm("#contact-form", "#contact-status", "contact", "Website message",
+      "Message sent &mdash; thank you. We'll reply by email as soon as we can.");
+    initGivingForm("#campaign-form", "#campaign-status", "campaign", "Library Campaign gift",
+      "Online giving to the Library Campaign is opening soon. " + mailCheck +
+      " Please note &ldquo;Library Campaign&rdquo; on the memo line, or <a href=\"{{mailto}}\">email us</a> and we'll follow up.");
+    initGivingForm("#annual-form", "#annual-status", "annual", "Annual Appeal gift",
+      "Online giving to the Annual Appeal is opening soon. " + mailCheck +
+      " Please note &ldquo;Annual Appeal&rdquo; on the memo line, or <a href=\"{{mailto}}\">email us</a> and we'll follow up.");
+    initGivingForm("#join-form", "#join-status", "membership", "Membership application",
+      "For levels with dues, please mail " + checkTo + ".", true);
   }
 
   /* ---------- Init ---------- */
@@ -241,11 +408,6 @@
     initMagnetic();
     initTilt();
     initProgress();
-    initStubForm("#newsletter-form", "#newsletter-status", "Thanks — you're on the list. Watch your inbox for our next newsletter.");
-    initStubForm("#volunteer-form", "#volunteer-status", "Thank you! A Friends volunteer coordinator will reach out within a week.");
-    initStubForm("#join-form", "#join-status", "Welcome to the Friends! You'll receive a confirmation and payment link by email.");
-    initStubForm("#campaign-form", "#campaign-status", "Thank you for supporting the Library Campaign — you'll be redirected to our secure giving page.");
-    initStubForm("#annual-form", "#annual-status", "Thank you for your Annual Appeal gift — you'll be redirected to our secure giving page.");
-    initStubForm("#contact-form", "#contact-status", "Message sent. We usually reply within 2–3 business days.");
+    initForms();
   });
 })();

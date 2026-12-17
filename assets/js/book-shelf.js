@@ -82,7 +82,7 @@
 
       var page = document.createElement("div");
       page.className = "shelf-face shelf-page";
-      page.innerHTML = '<div class="shelf-page-inner"><p class="shelf-eyebrow">At the next sale</p><h4>' + cat.title + "</h4><p>" + cat.blurb + "</p></div>";
+      page.innerHTML = '<div class="shelf-page-inner"><p class="shelf-eyebrow">At the next sale</p><h3>' + cat.title + "</h3><p>" + cat.blurb + "</p></div>";
 
       book.appendChild(cover);
       book.appendChild(page);

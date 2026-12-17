@@ -38,7 +38,9 @@ function animateHero() {
  */
 function Counter(props) {
   var ref = React.useRef(null);
-  var formatted = props.prefix + Number(0).toLocaleString("en-US") + props.suffix;
+  // Start on the real value so the number is never wrong if the
+  // count-up never runs (e.g. element never scrolls into view).
+  var formatted = props.prefix + props.target.toLocaleString("en-US") + props.suffix;
   var state = React.useState(formatted);
   var display = state[0];
   var setDisplay = state[1];

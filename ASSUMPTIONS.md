@@ -99,3 +99,29 @@ A later request pasted the organization's own brochure content and asked for a f
 ## New CSS: `.check-list`
 
 Added one small component to `assets/css/site.css` (a bulleted list with a green checkmark, next to the existing `.card-row`/event-card rules) for the "What do the Friends do?" seven-item list on `about.html`. Nothing else in the file used a plain content bullet-list before this, so there wasn't an existing class to reuse — this is the only new CSS added in this pass.
+
+## Launch polish & QA pass (2026-12-16)
+
+A pre-launch pass: fixes, accuracy, and quality only. Same design, layout, fonts, and content structure.
+
+**Accuracy calls**
+- **Campaign raised figure hidden.** The homepage showed "$0+" (the React counter rendered its starting value of 0 and only counted up after scrolling into view) while Support Us showed "$38,000+". The $38,000 figure came from the old audit and was never re-confirmed, so per the brief it's now hidden everywhere along with the progress bar; only the brochure-confirmed **$1.2 million goal** is shown. The counter bug itself is also fixed (it now starts on the real value).
+- **Quinn Evans and New Castle County Libraries: kept, confirmed publicly.** Quinn Evans' own project page (quinnevans.com/projects/newark-free-library) and WHYY coverage both describe the new Newark Free Library as a New Castle County project designed by Quinn Evans. Wording changed from "designed by Quinn Evans *with* New Castle County Libraries" to "a New Castle County Libraries project designed by Quinn Evans," which is what the sources actually say. "Built on the current library's site" is also from public county coverage.
+- **Seat, room, and parking counts removed.** 552 seats, 375 and 177 per floor, the 162-seat hall, 100 parking spaces, 11 study rooms, and per-room capacities came from design-phase drawings, which change. They were removed from page copy. Room *types* remain, under a note that details may change. The floor-plan images themselves are unchanged.
+- **"Music on the Green"** (homepage) wasn't a confirmed event name and contradicted the events page's "Concert series"; renamed to match. "Tickets via Zeffy" was removed from free events, and the events page's dead "Open our Zeffy page" button (it linked to zeffy.com's homepage) was replaced with Facebook and newsletter links.
+
+**Defects fixed**
+- All visitor-facing "Setup note" and "Embed placeholder" callouts were removed from donate, join, volunteer, contact, events, news, and board, and replaced with visitor-appropriate copy or nothing.
+- Forms are no longer fake-success stubs (see README "Forms"). The `news.html` newsletter form also had its own inline script that always reported success; it was removed.
+- **Mobile menu was broken:** `.site-header`'s `backdrop-filter` makes it the containing block for the `position: fixed` drawer, so the drawer was clipped to header height. The header is now solid on ≤900px, and the drawer and scrim stacking is fixed. The drawer is hidden from keyboard and screen readers when closed. Opening it moves focus to the first link and traps Tab inside; Escape or the scrim closes it and returns focus to the toggle, whose label switches between "Open menu" and "Close menu".
+- **Contrast:** gold text failed WCAG AA (2.1–2.4:1 on light backgrounds, 4.35:1 on navy). `--gold` was nudged from `#e09a2e` to `#e6a43c` (4.8:1 on navy), and a new `--gold-ink: #93600f` is used for gold text on light backgrounds. An automated scan of every page now finds no failing text.
+- Dead `href="#"` links (newsletter archive, bylaws, strategic plan) became pre-filled email requests.
+- The homepage book-sale card was squeezed to a narrow column on mobile (an inline `grid-column` overrode the responsive rule).
+- Footer lists showed bullet points: unclassed `<ul>`s weren't covered by the reset.
+- Book-shelf panel headings went from `h4` to `h3`, so heading levels no longer skip.
+- 44px minimum tap targets for the menu toggle and the header CTA on phones. Long email addresses wrap instead of overflowing.
+- **Metadata:** every page now has a unique title and description, a canonical link, full Open Graph and Twitter tags, and a shared 1200×630 `og-share.jpg`.
+- **404 page:** now uses the full site header and footer, and pins a `<base>` so it still styles correctly when GitHub Pages serves it for nested missing URLs.
+- **Naming:** "Imagine More campaign" on the board and join-give pages became "Library Campaign". "Imagine More" is kept only as the new-library page headline, under a "The Library Campaign" eyebrow.
+
+**Verified with headless Edge (puppeteer-core):** all 13 pages at 375, 768, and 1366px. No horizontal overflow, no broken internal links or anchors, one `h1` per page, no heading skips, every image has `alt`, every field has a label, no JS errors, and no "Setup note", "README", "$0+", or "38,000" text anywhere. Also tested: keyboard operation of the mobile menu, and every form's submit path.

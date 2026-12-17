@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page Not Found | Friends of the Newark Free Library</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Page not found on the Friends of the Newark Free Library website.">
+<script>
+  /* GitHub Pages serves this file for any missing URL, including nested
+     ones, so pin relative links to the site root. */
+  (function () {
+    var root = /\.github\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+    document.write('<base href="' + root + '">');
+  })();
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +29,22 @@
     <a class="brand" href="index.html">
       <img src="assets/images/icons/logo-color.png" alt="Friends of the Newark Free Library" width="160" height="73">
     </a>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="about.html#what-we-do">What We Do</a>
+      <a href="donate.html">Support Us</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="join.html">Membership</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="donate.html">Support Us</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
   </div>
+  <div class="nav-scrim"></div>
 </header>
 <main id="main">
   <section class="section text-center">
@@ -35,9 +61,49 @@
   </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap footer-bottom" style="margin-top:0; padding-top:0; border:none;">
-    <p>&copy; 2026 Friends of the Newark Free Library.</p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/icons/logo-color.png" alt="Friends of the Newark Free Library" style="filter:brightness(0) invert(1);">
+        <p>An all-volunteer nonprofit supporting the Newark Free Library with funding, programs, and advocacy.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://friendsofthenewarkfreelibrary.com/">friendsofthenewarkfreelibrary.com</a></li>
+          <li><a href="https://facebook.com/FNFLib">facebook.com/FNFLib</a></li>
+          <li><a href="mailto:FriendsofNewarkFreeLibrary@gmail.com">FriendsofNewarkFreeLibrary@gmail.com</a></li>
+          <li>PO Box 5539<br>Newark, DE 19714</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="join.html">Become a Friend</a></li>
+          <li><a href="donate.html">Support Us</a></li>
+          <li><a href="volunteer.html">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#what-we-do">What We Do</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="book-sales.html">Book Sales</a></li>
+          <li><a href="news.html">News &amp; Newsletters</a></li>
+          <li><a href="new-library.html">The New Library</a></li>
+          <li><a href="board.html">Board &amp; Bylaws</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Friends of the Newark Free Library. A 501(c)(3) nonprofit.</p>
+      <p><a href="contact.html">Accessibility &amp; feedback</a></p>
+    </div>
   </div>
 </footer>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

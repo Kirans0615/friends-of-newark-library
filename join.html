@@ -3,9 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Become a Friend | Friends of the Newark Free Library</title>
-<meta name="description" content="Become a Friend of the Newark Free Library — membership levels from a free student rate to Life Membership, funding programs, book sales, and advocacy.">
+<title>Become a Friend: Membership | Friends of the Newark Free Library</title>
+<meta name="description" content="Become a Friend of the Newark Free Library. Membership levels from a free Student rate to Life Member, funding programs, book sales, and advocacy.">
 <link rel="canonical" href="https://friendsofthenewarkfreelibrary.com/join.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friends of the Newark Free Library">
+<meta property="og:title" content="Become a Friend: Membership">
+<meta property="og:description" content="Become a Friend of the Newark Free Library. Membership levels from a free Student rate to Life Member, funding programs, book sales, and advocacy.">
+<meta property="og:url" content="https://friendsofthenewarkfreelibrary.com/join.html">
+<meta property="og:image" content="https://friendsofthenewarkfreelibrary.com/assets/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Friends of the Newark Free Library logo over a rendering of the new library's plaza">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
 <link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
@@ -53,7 +63,7 @@
   <section class="section">
     <div class="wrap" style="max-width:720px;">
       <div class="form-note">
-        <strong>Heads up:</strong> membership is processed through our secure Zeffy page so your dues and card details never touch this site. This form collects your info first so we can welcome you properly — the final step redirects to Zeffy.
+        <strong>Heads up:</strong> membership dues are processed through our secure Zeffy page, so your card details never touch this site.
       </div>
       <form id="join-form" class="form-stub" novalidate>
         <div class="field-row">
@@ -85,8 +95,9 @@
           <div class="radio-row"><input type="radio" id="m-life" name="level" value="life"><label for="m-life"><strong>Life Member</strong> — $500</label></div>
         </fieldset>
         <div class="field">
-          <label for="j-extra">Add an extra gift to the Library Campaign <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
-          <input id="j-extra" name="extra" type="text" inputmode="decimal" placeholder="$0">
+          <label for="j-extra">Extra gift to the Library Campaign <span style="font-weight:400;color:var(--ink-soft);">(optional)</span></label>
+          <input id="j-extra" name="extra" type="text" inputmode="decimal" placeholder="Amount in dollars" aria-describedby="j-extra-hint">
+          <p class="hint" id="j-extra-hint">Optional, and separate from your dues: it goes to the new building, not to membership.</p>
         </div>
         <div class="check-row">
           <input type="checkbox" id="j-autorenew" name="autorenew" checked>
@@ -96,8 +107,7 @@
         <button class="btn btn-primary" type="submit">Continue to payment</button>
         <p id="join-status" class="newsletter-status" aria-live="polite"></p>
       </form>
-      <p class="form-note" style="margin-top:1.5rem;">Prefer to join by mail? Send a completed form to: Friends of the Newark Free Library, P.O. Box 5539, Newark, DE 19714.</p>
-      <p class="form-note" style="margin-top:0.75rem;"><strong>Setup note:</strong> wire this form's submit handler to redirect to your Zeffy membership page (with these values pre-filled via query string, or collected again on Zeffy) — see <code>README.md</code>.</p>
+      <p class="form-note" style="margin-top:1.5rem;">Prefer to join by mail? Send your name, address, membership level, and a check payable to Friends of the Newark Free Library to PO Box 5539, Newark, DE 19714.</p>
     </div>
   </section>
 

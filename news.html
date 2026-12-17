@@ -4,8 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News &amp; Newsletters | Friends of the Newark Free Library</title>
-<meta name="description" content="News and newsletter archive from Friends of the Newark Free Library.">
+<meta name="description" content="News and newsletter archive from Friends of the Newark Free Library, with Library Campaign updates, events, and book sale dates.">
 <link rel="canonical" href="https://friendsofthenewarkfreelibrary.com/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friends of the Newark Free Library">
+<meta property="og:title" content="News &amp; Newsletters">
+<meta property="og:description" content="News and newsletter archive from Friends of the Newark Free Library, with Library Campaign updates, events, and book sale dates.">
+<meta property="og:url" content="https://friendsofthenewarkfreelibrary.com/news.html">
+<meta property="og:image" content="https://friendsofthenewarkfreelibrary.com/assets/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Friends of the Newark Free Library logo over a rendering of the new library's plaza">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/icon-32.png">
 <link rel="apple-touch-icon" href="assets/images/icons/icon-180.png">
@@ -46,7 +56,7 @@
     <div class="wrap">
       <p class="eyebrow">Stay current</p>
       <h1>News &amp; newsletters.</h1>
-      <p class="lede">Our newsletter archive — campaign updates, events, and book sale dates, most recent first.</p>
+      <p class="lede">Our newsletter archive: Library Campaign updates, events, and book sale dates, most recent first.</p>
     </div>
   </section>
 
@@ -55,24 +65,22 @@
       <ul class="reveal" style="display:flex; flex-direction:column; gap:0.9rem;">
         <li style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.4rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm);">
           <span><strong>October 2026</strong> newsletter</span>
-          <a class="btn-ghost" href="#" aria-label="Read the October 2026 newsletter (PDF)">Read</a>
+          <a class="btn-ghost" href="mailto:FriendsofNewarkFreeLibrary@gmail.com?subject=October%202026%20newsletter" aria-label="Request a copy of the October 2026 newsletter by email">Request a copy</a>
         </li>
         <li style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.4rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm);">
           <span><strong>February 2026</strong> newsletter</span>
-          <a class="btn-ghost" href="#" aria-label="Read the February 2026 newsletter (PDF)">Read</a>
+          <a class="btn-ghost" href="mailto:FriendsofNewarkFreeLibrary@gmail.com?subject=February%202026%20newsletter" aria-label="Request a copy of the February 2026 newsletter by email">Request a copy</a>
         </li>
         <li style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.4rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm);">
           <span><strong>September 2025</strong> newsletter</span>
-          <a class="btn-ghost" href="#" aria-label="Read the September 2025 newsletter (PDF)">Read</a>
+          <a class="btn-ghost" href="mailto:FriendsofNewarkFreeLibrary@gmail.com?subject=September%202025%20newsletter" aria-label="Request a copy of the September 2025 newsletter by email">Request a copy</a>
         </li>
         <li style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.4rem; background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm);">
           <span><strong>May 2025</strong> newsletter</span>
-          <a class="btn-ghost" href="#" aria-label="Read the May 2025 newsletter (PDF)">Read</a>
+          <a class="btn-ghost" href="mailto:FriendsofNewarkFreeLibrary@gmail.com?subject=May%202025%20newsletter" aria-label="Request a copy of the May 2025 newsletter by email">Request a copy</a>
         </li>
       </ul>
-      <p class="form-note" style="margin-top:2rem;">
-        <strong>Setup note:</strong> these four link placeholders match the real newsletter dates found in the site audit (kept in reverse-chronological order, unlike the old site). Point each <code>href="#"</code> at the matching PDF once migrated — see <code>README.md</code>.
-      </p>
+      <p class="form-note" style="margin-top:2rem;">Past issues are being added to this page. In the meantime, email us and we'll send you any issue you'd like.</p>
     </div>
   </section>
 
@@ -138,20 +146,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/js/site.js"></script>
-<script>
-  // Second newsletter form on this page reuses the same stub pattern as site.js's #newsletter-form.
-  (function () {
-    var form = document.getElementById('newsletter-form-2');
-    var status = document.getElementById('news-status');
-    if (!form) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      status.textContent = "Thanks — you're on the list.";
-      status.setAttribute('data-state', 'ok');
-      form.reset();
-    });
-  })();
-</script>
 </body>
 </html>

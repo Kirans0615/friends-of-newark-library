@@ -35,39 +35,56 @@ site/
 └── assets/
     ├── css/site.css        — the entire design system (one file)
     ├── js/
-    │   ├── site.js          — nav, scroll-reveal, form stubs, headline animation
+    │   ├── site.js          — nav, scroll-reveal, form wiring (SITE config), headline animation
     │   ├── book-shelf.js    — the 3D category "shelf" on book-sales.html
-    │   └── scroll-tilt.js   — the scroll-driven tilt reveal on new-library.html
+    │   ├── scroll-tilt.js   — the scroll-driven tilt reveal on new-library.html
+│   └── react-islands.js — hero entrance + stat counters (progressive enhancement)
     └── images/
         ├── icons/           — logo, favicon, and app-icon variants
+        ├── og-share.jpg     — 1200×630 social share image (logo over the plaza rendering)
         ├── renderings/      — the architect's (Quinn Evans) renderings & floor plans
         └── photos/          — real community photos (parade, storytime, etc.)
 ```
 
 Every page repeats the same header/footer markup rather than using includes — this keeps the site truly dependency-free and works identically whether it's opened from a file, a subfolder, or a CDN. If you'd rather not hand-edit nav/footer across 13 files when something changes, see "Turning this into a build" below.
 
-## Forms — what's real and what's a stub
+## Forms: how they work and how to connect them
 
-**Nothing on this site has a backend yet.** Every form (newsletter, volunteer, join, donate, contact) is a fully working, validated front end that intercepts its own submit, shows a success message, and does nothing else. This was a deliberate choice: the brief asked for a static site with "no backend required unless a feature needs one — if so, stub it cleanly and document it." Here's how to wire each one up for real, roughly fastest-to-slowest:
+Every form submits somewhere real, and nothing ever shows "sent" unless it was. All wiring lives in one place: the `SITE` config block near the bottom of `assets/js/site.js`.
 
-1. **Formspree / Getform / Basin (~10 minutes each).** Point the `<form>`'s `action` at the service's endpoint, add their required hidden field, and delete the matching `preventDefault()` block in `assets/js/site.js`'s `initStubForm()` (or just let their JS snippet take over). Good for: volunteer form, contact form.
-2. **Zeffy (recommended — it's already your donations/membership/ticketing platform, no platform fee).** For `join.html` and `donate.html`, replace the form with Zeffy's embed code for your membership/donation form, or keep this page as a styled "intake" step and have its submit handler redirect to your real Zeffy URL with the collected values appended as query params. Zeffy's own embed is also what should replace the placeholder block on `events.html`.
-3. **A Google Sheet via Apps Script, or a mail-forwarding service (e.g. Mailgun, a simple serverless function).** Any of the above forms can instead POST to a tiny script that appends a row or sends you an email. This is the cheapest "real backend" if you don't want a third-party form service.
-4. **Newsletter signups** (`index.html` and `news.html`) — point the form at your email provider's signup endpoint (Mailchimp, Buttondown, etc.); most provide a copy-paste `<form action>` for exactly this.
+```js
+zeffy:     { campaign: "", annual: "", membership: "" },
+endpoints: { volunteer: "", contact: "", newsletter: "" }
+```
+
+| Form | Page | When its URL is set | While it's blank (current state) |
+|---|---|---|---|
+| Library Campaign gift | `donate.html` | Redirects to `zeffy.campaign` | Shows "online giving opening soon" + mail-a-check instructions (memo: Library Campaign) + a pre-filled email link |
+| Annual Appeal gift | `donate.html` | Redirects to `zeffy.annual` | Same, memo: Annual Appeal |
+| Membership | `join.html` | Redirects to `zeffy.membership` | Opens the visitor's email app with their details filled in, plus mail-a-check instructions |
+| Volunteer | `volunteer.html` | POSTs to `endpoints.volunteer`, confirms on success | Opens a pre-filled email to FriendsofNewarkFreeLibrary@gmail.com |
+| Contact | `contact.html` | POSTs to `endpoints.contact` | Same |
+| Newsletter (2 forms) | `index.html`, `news.html` | POSTs to `endpoints.newsletter` | Same |
+
+If an endpoint is set but the POST fails, the form falls back to the pre-filled email automatically.
+
+**To go live:**
+1. **Zeffy:** create three separate Zeffy forms (Library Campaign, Annual Appeal, Membership) so the Campaign and Appeal totals are never combined, then paste each public form URL into `SITE.zeffy`. Visitors re-enter their amount and level on Zeffy (Zeffy doesn't document pre-fill parameters; if you confirm it supports them, append them in `initGivingForm`).
+2. **Formspree (free tier is fine):** create a form at formspree.io, copy its endpoint (`https://formspree.io/f/xxxxxxx`) into `SITE.endpoints.volunteer`, `.contact`, and `.newsletter` (one form can serve all three; each submission carries a `_subject`). Any service that accepts a multipart POST and returns 2xx works, so Getform, Basin, or a Google Apps Script web app are drop-in alternatives.
+3. **Events calendar:** `events.html` currently points visitors to Facebook and the newsletter for dates. If you set up Zeffy event ticketing, add its embed or link to the "Find the next event" section.
 
 ## Content still needed from you
 
-Flagged in-page as well, but collected here:
+Nothing below is shown to visitors as a placeholder. Each spot uses neutral, true copy until the real content arrives.
 
-- **Board member names/photos** (`board.html`) — the old site never listed any; add your current roster.
-- **Bylaws & strategic plan PDFs** (`board.html`) — link placeholders are ready, just point them at real files.
-- **Newsletter PDFs** (`news.html`) — four real dates are listed (Oct 2026, Feb 2026, Sep 2025, May 2025, correctly reverse-chronological this time); link each to its actual file.
-- **Temporary library location/hours** during construction — the site intentionally points visitors to New Castle County Libraries for this rather than guessing, since the Friends group doesn't run library operations.
-- **Newsletter frequency** (`join.html`) — the brochure left this blank; copy currently avoids stating a specific number of issues per year.
-- **Business/Civic Organization membership rate** (`join.html`) — shown as "contact us for rates" until a real number is confirmed.
-- **Current campaign total** (`index.html`, `donate.html`, `new-library.html`) — the $38,000+ figure is carried over from the original audit, not re-confirmed against the brochure; update it to the current total before launch.
-- **Zeffy fund IDs for the Library Campaign and Annual Appeal** (`donate.html`) — the two giving cards are now fully separate forms; make sure they're wired to two distinct Zeffy campaigns so the totals are never combined.
-- **Zeffy embed codes** for events, donations, and membership (see "Forms" above).
+- **Campaign "raised so far" total.** The raised amount and progress bar are hidden site-wide; only the $1.2 million goal is shown. When you have a confirmed figure, add it in one place (the stat block on `index.html`) and mirror it on `donate.html` and `new-library.html`.
+- **Zeffy form URLs and a Formspree endpoint.** See "Forms" above.
+- **Board roster** (`board.html`): currently says the roster "will be posted here soon."
+- **Bylaws and strategic plan PDFs** (`board.html`): the buttons currently open a pre-filled email request. Swap each `mailto:` for the PDF path once uploaded.
+- **Newsletter PDFs** (`news.html`): each "Request a copy" link is a pre-filled email; swap for the PDF path once uploaded.
+- **Newsletter frequency** (`join.html`): copy says "throughout the year."
+- **Business/Civic Organization membership rate** (`join.html`): shown as "contact us for rates."
+- **Building specifics.** Seat counts, room counts and parking numbers from the design documents were removed from page copy (only room *types* remain, flagged "details may change"). Re-add numbers once the county confirms final figures.
 
 ## Accessibility & performance notes
 
