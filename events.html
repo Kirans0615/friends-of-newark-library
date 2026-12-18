@@ -90,7 +90,7 @@
   <section class="section-tight" style="background:var(--paper-warm); border-block:1px solid var(--line);">
     <div class="wrap">
       <p class="eyebrow" style="color:var(--green-deep)">Dates &amp; details</p>
-      <h2 style="margin-bottom:1rem;">Find the next event.</h2>
+      <h2 style="margin-bottom:1rem;">Find the next event<span id="this-month-label"></span>.</h2>
       <p class="lede">We post upcoming concerts, book sales, and community days on Facebook first, and every newsletter includes the latest dates.</p>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a class="btn btn-primary" href="https://facebook.com/FNFLib" target="_blank" rel="noopener">Follow us on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -124,6 +124,12 @@
           <li><a href="mailto:FriendsofNewarkFreeLibrary@gmail.com">FriendsofNewarkFreeLibrary@gmail.com</a></li>
           <li>PO Box 5539<br>Newark, DE 19714</li>
         </ul>
+        <!-- Facebook is the only confirmed handle; add Instagram/X/etc. the same way once real handles exist. -->
+        <div class="footer-social">
+          <a href="https://facebook.com/FNFLib" aria-label="Friends of the Newark Free Library on Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.87.24-1.46 1.5-1.46H16.5V4.36A20 20 0 0 0 14.14 4.25c-2.27 0-3.82 1.38-3.82 3.92V10.5H8v3h2.32V21h3.18z"/></svg>
+          </a>
+        </div>
       </div>
       <div class="footer-col">
         <h4>Get Involved</h4>
@@ -157,5 +163,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/js/site.js"></script>
+<script>
+  // Labels the heading with the current month so the page reads as "live" without
+  // fabricating specific per-month events — real dates still live on Facebook/newsletter.
+  (function () {
+    var label = document.getElementById('this-month-label');
+    if (!label) return;
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    label.textContent = ' in ' + months[new Date().getMonth()];
+  })();
+</script>
 </body>
 </html>

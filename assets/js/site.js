@@ -231,7 +231,10 @@
 
   /* ---------- Forms ----------
    * Every form submits somewhere real:
-   *  - Giving and membership forms redirect to the matching Zeffy page.
+   *  - Giving and membership forms redirect to the matching Wild Apricot
+   *    page — the system that already runs our dues, donations, event
+   *    tickets, and connected email blast, and stays the system of record
+   *    for anything touching money or mail (see README.md).
    *  - Volunteer, contact, and newsletter forms POST to a form endpoint
    *    (e.g. Formspree) and show a confirmation only after it succeeds.
    * Any URL left blank below falls back to an honest alternative: the
@@ -242,9 +245,9 @@
   var SITE = {
     email: "FriendsofNewarkFreeLibrary@gmail.com",
     mailingAddress: "Friends of the Newark Free Library, PO Box 5539, Newark, DE 19714",
-    // Paste each Zeffy page URL here once it exists (three separate pages so
-    // Library Campaign and Annual Appeal totals are never combined).
-    zeffy: {
+    // Paste each Wild Apricot page URL here once it exists (three separate
+    // pages so Library Campaign and Annual Appeal totals are never combined).
+    wildApricot: {
       campaign: "",
       annual: "",
       membership: ""
@@ -356,7 +359,7 @@
     });
   }
 
-  // Giving & membership: redirect to the matching Zeffy page.
+  // Giving & membership: redirect to the matching Wild Apricot page.
   function initGivingForm(formSelector, statusSelector, key, subject, noUrlHtml, useMailto) {
     var form = document.querySelector(formSelector);
     if (!form) return;
@@ -364,9 +367,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!validate(form)) return;
-      var url = SITE.zeffy[key];
+      var url = SITE.wildApricot[key];
       if (url) {
-        setStatus(status, "info", "Taking you to our secure Zeffy page to finish&hellip;");
+        setStatus(status, "info", "Taking you to our secure Wild Apricot page to finish&hellip;");
         window.location.href = url;
         return;
       }
@@ -379,8 +382,8 @@
   var mailCheck = "In the meantime, you can mail " + checkTo + ".";
 
   function initForms() {
-    initEndpointForm("#newsletter-form", "#newsletter-status", "newsletter", "Newsletter signup",
-      "Thanks &mdash; you're on the list. Watch your inbox for our next newsletter.");
+    initEndpointForm("#newsletter-form", "#newsletter-status", "newsletter", "Email blast signup",
+      "Thanks &mdash; you're on the list. Watch your inbox for our next email blast.");
     initEndpointForm("#newsletter-form-2", "#news-status", "newsletter", "Newsletter signup",
       "Thanks &mdash; you're on the list. Watch your inbox for our next newsletter.");
     initEndpointForm("#volunteer-form", "#volunteer-status", "volunteer", "Volunteer interest",

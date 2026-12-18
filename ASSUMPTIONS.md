@@ -125,3 +125,35 @@ A pre-launch pass: fixes, accuracy, and quality only. Same design, layout, fonts
 - **Naming:** "Imagine More campaign" on the board and join-give pages became "Library Campaign". "Imagine More" is kept only as the new-library page headline, under a "The Library Campaign" eyebrow.
 
 **Verified with headless Edge (puppeteer-core):** all 13 pages at 375, 768, and 1366px. No horizontal overflow, no broken internal links or anchors, one `h1` per page, no heading skips, every image has `alt`, every field has a label, no JS errors, and no "Setup note", "README", "$0+", or "38,000" text anywhere. Also tested: keyboard operation of the mobile menu, and every form's submit path.
+
+## Platform correction: Wild Apricot, not Zeffy — and no Netlify (2026-12-18)
+
+A direct correction from the organization: the real backend is **Wild Apricot**, not Zeffy — it already runs membership dues, donations, event tickets, and a connected email blast today, which is specifically why it needs to stay the system of record for anything touching money or mail. **Call made:** renamed `SITE.zeffy` to `SITE.wildApricot` in `assets/js/site.js` (same redirect-on-submit behavior, same honest mailto/mail-a-check fallback while the URL is blank — nothing about *how* forms degrade changed, only which real platform they point to), and updated every "Zeffy" mention in `README.md`, `donate.html`, and `join.html` to Wild Apricot. `README.md`'s "Deploying it" section now explicitly rules out Netlify and explains the two real deployment paths: bring this HTML/CSS into Wild Apricot as a custom theme, or host it elsewhere and keep every transactional step redirecting to Wild Apricot. No real Wild Apricot URL was supplied, so `SITE.wildApricot` stays blank — same "flag it in README, don't invent it on the page" pattern this file already follows for the Zeffy URLs it replaces.
+
+## Distinguishing the Friends from the Library itself (2026-12-18)
+
+A direct note from the organization: the Newark Free Library has its own website (run by New Castle County Libraries), and visitors need to clearly understand that this site, `friendsofthenewarkfreelibrary.com`, belongs to the separate Friends nonprofit — while also understanding the two genuinely overlap (the Friends fund things that happen inside the library, like the music program). **Call made:** added one short paragraph near the top of `about.html`, after the existing "who are the Friends" intro, naming both organizations plainly and naming the overlap concretely (the music program) rather than leaving it to the more indirect "not the library itself" phrasing already scattered through the footer/banner copy.
+
+## Donor confusion about which organization a gift supports (2026-12-18)
+
+A direct, real scenario from the organization: supporters sometimes send a sizable gift (their example: $2,000) intending it for the main library, and someone has to call and ask which organization they actually meant to support. **Call made:** added one paragraph to the top of `donate.html`'s giving section (same `.form-note` treatment already used there for the real Wild Apricot/mail-a-check disclosure, not a developer placeholder) inviting anyone unsure to reach out before or after giving, and added a matching contact-topic option to `contact.html`'s subject dropdown — addressing the actual failure mode described rather than a generic "contact us" link.
+
+## QR code on the membership page (2026-12-18)
+
+Added a QR code to `join.html`, generated live by `api.qrserver.com` (no account, no key, no new dependency) rather than a static image file, so repointing it later means editing the `data=` query parameter in the `<img src>` — flagged with an inline HTML comment at the point of use, not a visitor-facing "point this at the real URL" sentence (the Dec 16 QA pass specifically removed that style of visible placeholder language). It currently points at this site's own `join.html`; see `README.md`'s "Content still needed" for the real Wild Apricot URL this should become.
+
+## Volunteer opportunities list (2026-12-18)
+
+`volunteer.html`'s "where we need help" cards only showed 3 of the volunteer form's 9 real interest categories (the categories themselves were already real, sourced from the brochure pass earlier in this file — they just weren't all surfaced as cards above the form). **Call made:** expanded the card grid to all 9 real categories already present in the form's own `<fieldset>` (music events, book sale, parades/outreach, children's book distribution, communications, fundraising/advocacy, board/committees, Adopt a Highway) — nothing here is a new fact, just surfacing the existing real categories before the form instead of only inside it.
+
+## "This month" calendar framing (2026-12-18)
+
+The brief asked for a calendar that reads as "updated every month." The Dec 16 QA pass had already replaced a dead Zeffy-embed placeholder on `events.html` with honest copy pointing to Facebook and the newsletter — that honesty is kept. **Call made:** added a small inline script that labels the "Find the next event" heading with the current month name (computed from `Date()`, e.g. "Find the next event in December"), so the page itself reads as live without fabricating specific per-month event instances. Once Wild Apricot's own events widget is actually embedded there (see README "Forms" item 3), the heading and the live widget will agree automatically.
+
+## Bi-weekly email blast vs. the quarterly newsletter (2026-12-18)
+
+A direct note from the organization: there's a bi-weekly email blast already running through Wild Apricot, distinct from the quarterly newsletter already documented in `news.html` (Oct 2026 / Feb 2026 / Sep 2025 / May 2025). Both signup forms previously used identical "newsletter" wording, which blurred the two cadences the same way Campaign/Annual Appeal used to be blurred before the brochure pass. **Call made:** the homepage/footer form (`index.html`) is now worded as the bi-weekly email blast with its own subject line and success message in `site.js`'s `initForms()`; `news.html`'s own form keeps the quarterly-newsletter wording; and each page now links to the other so a visitor who wants the opposite cadence can find it. Both still POST to the same `endpoints.newsletter` value — flagged in `README.md`'s "Forms" section that whatever sits behind that endpoint (or Wild Apricot's own list) needs to be able to tell the two apart.
+
+## Social links: still only Facebook confirmed (2026-12-18)
+
+Asked to "include all social links." Facebook (`facebook.com/FNFLib`) was already confirmed and present everywhere; no other handle (Instagram, X, etc.) was supplied anywhere in this request or earlier source material. **Call made:** wired the `.footer-social` icon component (built in an earlier pass but never actually used in the footer markup) into every page's footer for the one confirmed handle, so the treatment looks finished and a second icon can be dropped in the same way the moment a real handle exists — flagged in `README.md`'s "Content still needed" list, not invented here.

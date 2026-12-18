@@ -14,11 +14,16 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-or `npx serve`, or just open `index.html` directly in a browser (everything except the two Google Maps/Zeffy iframes works fine from `file://`, too).
+or `npx serve`, or just open `index.html` directly in a browser (everything except the Google Maps iframe works fine from `file://`, too).
 
 ## Deploying it
 
-Upload the contents of this `site/` folder to any static host — GitHub Pages, Netlify, Vercel, Cloudflare Pages, or traditional hosting. There is nothing to build or install. Point your domain's DNS/host settings at wherever you upload it, same as any static site.
+**Do not deploy this to Netlify.** The Friends already run membership dues, donations, event tickets, and the connected email blast through **Wild Apricot** — that's the one platform that actually touches money and mail here, and splitting payment processing across two different providers (Wild Apricot *and* a Netlify-hosted custom backend) would mean reconciling two systems instead of one. Two ways to use this rebuild without breaking that:
+
+1. **Point your domain at Wild Apricot and bring this design into it** (recommended). Wild Apricot supports a custom domain and a custom theme/HTML, so membership, donations, events, and the email blast all stay wired to the system that already collects the money, and `friendsofthenewarkfreelibrary.com` keeps resolving to Wild Apricot the way it does today.
+2. **Host this static build elsewhere (GitHub Pages, Vercel, Cloudflare Pages — anything but Netlify) as the public-facing site**, and keep every transactional step — Join, Support Us, the email-blast signup — redirecting out to the real Wild Apricot URLs. That's how every giving/membership form on this site is already wired (see "Forms" below).
+
+Either way, there's nothing to build or install here — it's plain HTML/CSS/JS.
 
 **Before you go live**, double-check:
 - Every page's canonical/Open Graph URLs, `sitemap.xml`, and `robots.txt` now point at the real domain, `https://friendsofthenewarkfreelibrary.com/` — confirm DNS is pointed here before removing any placeholder you were using elsewhere.
@@ -53,32 +58,35 @@ Every page repeats the same header/footer markup rather than using includes — 
 Every form submits somewhere real, and nothing ever shows "sent" unless it was. All wiring lives in one place: the `SITE` config block near the bottom of `assets/js/site.js`.
 
 ```js
-zeffy:     { campaign: "", annual: "", membership: "" },
-endpoints: { volunteer: "", contact: "", newsletter: "" }
+wildApricot: { campaign: "", annual: "", membership: "" },
+endpoints:   { volunteer: "", contact: "", newsletter: "" }
 ```
 
 | Form | Page | When its URL is set | While it's blank (current state) |
 |---|---|---|---|
-| Library Campaign gift | `donate.html` | Redirects to `zeffy.campaign` | Shows "online giving opening soon" + mail-a-check instructions (memo: Library Campaign) + a pre-filled email link |
-| Annual Appeal gift | `donate.html` | Redirects to `zeffy.annual` | Same, memo: Annual Appeal |
-| Membership | `join.html` | Redirects to `zeffy.membership` | Opens the visitor's email app with their details filled in, plus mail-a-check instructions |
+| Library Campaign gift | `donate.html` | Redirects to `wildApricot.campaign` | Shows "online giving opening soon" + mail-a-check instructions (memo: Library Campaign) + a pre-filled email link |
+| Annual Appeal gift | `donate.html` | Redirects to `wildApricot.annual` | Same, memo: Annual Appeal |
+| Membership | `join.html` | Redirects to `wildApricot.membership` | Opens the visitor's email app with their details filled in, plus mail-a-check instructions |
 | Volunteer | `volunteer.html` | POSTs to `endpoints.volunteer`, confirms on success | Opens a pre-filled email to FriendsofNewarkFreeLibrary@gmail.com |
 | Contact | `contact.html` | POSTs to `endpoints.contact` | Same |
-| Newsletter (2 forms) | `index.html`, `news.html` | POSTs to `endpoints.newsletter` | Same |
+| Email blast / newsletter (2 forms) | `index.html`, `news.html` | POSTs to `endpoints.newsletter` | Same |
 
 If an endpoint is set but the POST fails, the form falls back to the pre-filled email automatically.
 
 **To go live:**
-1. **Zeffy:** create three separate Zeffy forms (Library Campaign, Annual Appeal, Membership) so the Campaign and Appeal totals are never combined, then paste each public form URL into `SITE.zeffy`. Visitors re-enter their amount and level on Zeffy (Zeffy doesn't document pre-fill parameters; if you confirm it supports them, append them in `initGivingForm`).
-2. **Formspree (free tier is fine):** create a form at formspree.io, copy its endpoint (`https://formspree.io/f/xxxxxxx`) into `SITE.endpoints.volunteer`, `.contact`, and `.newsletter` (one form can serve all three; each submission carries a `_subject`). Any service that accepts a multipart POST and returns 2xx works, so Getform, Basin, or a Google Apps Script web app are drop-in alternatives.
-3. **Events calendar:** `events.html` currently points visitors to Facebook and the newsletter for dates. If you set up Zeffy event ticketing, add its embed or link to the "Find the next event" section.
+1. **Wild Apricot (required for anything involving money):** it's already the organization's dues/donations/ticketing platform and already runs the connected email blast, so giving and membership stay there rather than moving to a second provider. Create (or confirm) three separate Wild Apricot pages — Library Campaign, Annual Appeal, Membership — so the Campaign and Appeal totals are never combined, then paste each real page URL into `SITE.wildApricot`. Visitors re-enter their amount and level on Wild Apricot; if Wild Apricot's own forms support pre-fill query parameters, append them in `initGivingForm`.
+2. **Formspree (free tier is fine) for everything that isn't money:** create a form at formspree.io, copy its endpoint (`https://formspree.io/f/xxxxxxx`) into `SITE.endpoints.volunteer`, `.contact`, and `.newsletter` (one form can serve all three; each submission carries a `_subject`). Any service that accepts a multipart POST and returns 2xx works, so Getform, Basin, or a Google Apps Script web app are drop-in alternatives.
+3. **Events calendar:** `events.html` currently points visitors to Facebook and the newsletter for dates. Once Wild Apricot's own events/calendar widget is live, embed it in the "Find the next event" section so dates there are always current without hand-editing this page.
+4. **The homepage/footer email-blast signup vs. the quarterly newsletter on `news.html`** are two different cadences sharing one `endpoints.newsletter` POST target — that's fine as long as whatever list tool sits behind that endpoint (or Wild Apricot's own contact/email-blast list) can tag or segment the two, since right now both submissions look identical to the endpoint.
 
 ## Content still needed from you
 
 Nothing below is shown to visitors as a placeholder. Each spot uses neutral, true copy until the real content arrives.
 
 - **Campaign "raised so far" total.** The raised amount and progress bar are hidden site-wide; only the $1.2 million goal is shown. When you have a confirmed figure, add it in one place (the stat block on `index.html`) and mirror it on `donate.html` and `new-library.html`.
-- **Zeffy form URLs and a Formspree endpoint.** See "Forms" above.
+- **Wild Apricot page URLs and a Formspree endpoint.** See "Forms" above.
+- **The QR code on `join.html`.** It's generated live from a URL (api.qrserver.com, no account/key needed) rather than a static image, so it never goes stale — but it currently points at this site's own `join.html`. Point it at the real Wild Apricot membership page once that URL exists (see the HTML comment above the `<img>`), and it updates automatically.
+- **Additional social links beyond Facebook** (`facebook.com/FNFLib`). The footer's `.footer-social` icon row is built to add more icons the same way once a real Instagram/X/etc. handle exists.
 - **Board roster** (`board.html`): currently says the roster "will be posted here soon."
 - **Bylaws and strategic plan PDFs** (`board.html`): the buttons currently open a pre-filled email request. Swap each `mailto:` for the PDF path once uploaded.
 - **Newsletter PDFs** (`news.html`): each "Request a copy" link is a pre-filled email; swap for the PDF path once uploaded.
