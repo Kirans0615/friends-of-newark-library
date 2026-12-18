@@ -28,6 +28,17 @@ Either way, there's nothing to build or install here — it's plain HTML/CSS/JS.
 **Before you go live**, double-check:
 - Every page's canonical/Open Graph URLs, `sitemap.xml`, and `robots.txt` now point at the real domain, `https://friendsofthenewarkfreelibrary.com/` — confirm DNS is pointed here before removing any placeholder you were using elsewhere.
 
+## Integrating into Wild Apricot
+
+This was audited end-to-end on 2026-12-18 (see `ASSUMPTIONS.md`'s "Pre-Wild-Apricot integration audit" entry for the full list of what was checked and fixed). The code itself is clean — no broken links or anchors, no missing `alt` text, no console errors, valid HTML, every form wired to something real. What's left is specific to moving plain static HTML into Wild Apricot's platform:
+
+1. **Page URLs will change, and every internal link needs to follow.** Every page here links to its neighbors by filename (`about.html`, `donate.html#campaign`, etc.), and Wild Apricot assigns its own URL per page when you create it there. Decide each new page's URL *before* pasting content in, then do one careful find-and-replace pass of every `href="...html"` (nav, footer, buttons, cross-page links like `donate.html#campaign` and `about.html#what-we-do`) across all 13 pages to match. Don't skip this for even one link — a missed one is a dead link on a live site, not a 404 you'll notice locally.
+2. **Keep shared CSS/JS out of individual page content.** Wild Apricot's page/content editor can rewrite or strip raw `<script>`/`<link>` tags pasted into a normal content block. Add `assets/css/site.css`'s contents, the Google Fonts `<link>`, and the GSAP/ScrollTrigger `<script>` tags once, site-wide, through Wild Apricot's own "custom CSS" and header/footer code injection settings (Settings → Website → Advanced, or your plan's equivalent) rather than repeating them on every page — safer than hoping 13 copy-pasted `<head>` blocks all survive the editor untouched.
+3. **The import map + ES module on the homepage is the single most fragile piece.** `index.html`'s `<script type="importmap">` and `<script type="module" src="assets/js/hero-motion.js">` (a small Framer-Motion-only hero fade-in — the React dependency this used to have was dead code and was removed in the 2026-12-18 audit) depend on the browser loading real `<script>` tags in order. If Wild Apricot's editor mangles this, the page still works — it's progressive enhancement with no required content behind it — but test it on the actual Wild Apricot page after pasting, don't assume.
+4. **Upload every file under `assets/`** (images, `site.css`, the four `.js` files, `hero.mp4`, the icon/favicon set) to Wild Apricot's file manager, then repoint every `src="assets/..."` and `href="assets/..."` to wherever Wild Apricot serves them from. Four images in `assets/images/` aren't referenced by any page (`icon-16.png`, `mark-source.png`, `imagine-more-cover.jpg`, `bill-signing-day.jpg`) — skip uploading those unless you plan to use them.
+5. **Treat the Join/Support Us/Volunteer forms as a front door, not the final data entry.** Right now they collect fields, then redirect to a blank `SITE.wildApricot` URL (see "Forms" above) — Wild Apricot doesn't document pre-fill parameters, so whoever fills this out will likely re-enter their info on Wild Apricot's real membership/donation page anyway. Once you're inside Wild Apricot, the cleaner long-term move is to replace these intake forms with Wild Apricot's own native membership-application, donation, and event-registration modules directly (embedded or linked), rather than keeping two layers of data entry indefinitely.
+6. **Everything in "Content still needed from you" above is still the authoritative gap list** — the real Wild Apricot URLs, the QR code's destination, the board roster, the bylaws/strategic-plan PDFs, and so on. Fill those in before calling this done, wherever it ends up hosted.
+
 ## Project structure
 
 ```
@@ -43,7 +54,7 @@ site/
     │   ├── site.js          — nav, scroll-reveal, form wiring (SITE config), headline animation
     │   ├── book-shelf.js    — the 3D category "shelf" on book-sales.html
     │   ├── scroll-tilt.js   — the scroll-driven tilt reveal on new-library.html
-│   └── react-islands.js — hero entrance + stat counters (progressive enhancement)
+│   └── hero-motion.js    — homepage hero entrance animation (progressive enhancement)
     └── images/
         ├── icons/           — logo, favicon, and app-icon variants
         ├── og-share.jpg     — 1200×630 social share image (logo over the plaza rendering)
