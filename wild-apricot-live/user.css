@@ -490,8 +490,9 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   background: linear-gradient(180deg, rgba(21, 23, 28, 0.30) 0%, rgba(21, 23, 28, 0.38) 50%, rgba(16, 18, 40, 0.9) 100%);
 }
 .fx-hero-content { position: relative; width: 100%; padding-top: 120px; padding-bottom: clamp(40px, 6vw, 80px); }
+.fx .fx-hero h1,
 .publicContentView .fx .fx-hero h1 {
-  color: #fff;
+  color: #fff !important; /* white in admin/edit view too, where WA drops .publicContentView */
   font-weight: 500;
   font-size: clamp(2.7rem, 1.8rem + 4.2vw, 5.4rem);
   line-height: 1.04;
@@ -499,9 +500,51 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   max-width: 15ch;
   margin-bottom: .4em;
 }
-.fx-hero .fx-kicker { color: var(--gold); }
-.fx-hero .fx-lede { color: rgba(255, 255, 255, 0.9); max-width: 46ch; }
+.fx-hero .fx-kicker { color: var(--gold) !important; }
+.fx-hero .fx-lede { color: rgba(255, 255, 255, 0.9) !important; max-width: 46ch; }
 .fx-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.6rem; }
+/* hero call-to-action buttons (no .publicContentView dependency, so they hold in admin view too) */
+.fx .fx-hero .fx-actions { gap: 16px; margin-top: 2rem; }
+.fx .fx-hero .fx-actions a.fx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 54px; padding: .95em 1.9em;
+  font: 700 1.05rem/1.1 var(--fx-body); letter-spacing: .01em;
+  border-radius: 999px; border: 2px solid transparent;
+  text-decoration: none !important;
+  transition: transform .25s var(--fx-ease), box-shadow .25s var(--fx-ease), background-color .2s, border-color .2s, color .2s;
+}
+.fx .fx-hero .fx-actions a.fx-btn-gold {
+  background: var(--gold) !important; color: #1b1d3a !important;
+  box-shadow: 0 10px 24px -8px rgba(230, 164, 60, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.fx .fx-hero .fx-actions a.fx-btn-gold::after {
+  content: "\2192"; font-size: 1.15em; line-height: 1;
+  transition: transform .25s var(--fx-ease);
+}
+.fx .fx-hero .fx-actions a.fx-btn-gold:hover {
+  background: #f0b455 !important; transform: translateY(-3px);
+  box-shadow: 0 16px 32px -10px rgba(230, 164, 60, .75), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.fx .fx-hero .fx-actions a.fx-btn-gold:hover::after { transform: translateX(4px); }
+.fx .fx-hero .fx-actions a.fx-btn-light {
+  color: #fff !important; background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.fx .fx-hero .fx-actions a.fx-btn-light:hover {
+  background: #fff !important; color: var(--navy) !important; border-color: #fff;
+  transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+}
+.fx .fx-hero .fx-actions a.fx-btn:active { transform: translateY(0); }
+.fx .fx-hero .fx-actions a.fx-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .fx .fx-hero .fx-actions a.fx-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx .fx-hero .fx-actions a.fx-btn, .fx .fx-hero .fx-actions a.fx-btn::after { transition: none; }
+  .fx .fx-hero .fx-actions a.fx-btn:hover, .fx .fx-hero .fx-actions a.fx-btn:hover::after { transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .fx-hero-content > * { animation: fx-rise .9s var(--fx-ease) both; }
   .fx-hero-content > *:nth-child(2) { animation-delay: .08s; }
