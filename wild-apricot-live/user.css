@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Base ---------- */
-body.publicContentView {
+body.publicContentView, body:has(.mLayout) {
   font-family: var(--fx-body);
   font-size: 17px;
   line-height: 1.6;
@@ -36,26 +36,26 @@ body.publicContentView {
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
-.publicContentView .mLayout { background: var(--paper); }
-.publicContentView p,
-.publicContentView li,
-.publicContentView td { font-family: var(--fx-body); }
-.publicContentView font[face] { font-family: inherit !important; }
-.publicContentView font[color="#275148"],
-.publicContentView font[color="#3F8BAD"],
-.publicContentView font[color="#40625a"] { color: var(--navy) !important; }
+:is(.publicContentView, body) .mLayout { background: var(--paper); }
+:is(.publicContentView, body) p,
+:is(.publicContentView, body) li,
+:is(.publicContentView, body) td { font-family: var(--fx-body); }
+:is(.publicContentView, body) font[face] { font-family: inherit !important; }
+:is(.publicContentView, body) font[color="#275148"],
+:is(.publicContentView, body) font[color="#3F8BAD"],
+:is(.publicContentView, body) font[color="#40625a"] { color: var(--navy) !important; }
 
-.publicContentView h1,
-.publicContentView h2,
-.publicContentView h3,
-.publicContentView h4,
-.publicContentView h5,
-.publicContentView .pageTitle,
-.publicContentView .gadgetTitleH4,
-.publicContentView [class*="EditableArea"] h1,
-.publicContentView [class*="EditableArea"] h2,
-.publicContentView [class*="EditableArea"] h3,
-.publicContentView [class*="EditableArea"] h4 {
+:is(.publicContentView, body) h1,
+:is(.publicContentView, body) h2,
+:is(.publicContentView, body) h3,
+:is(.publicContentView, body) h4,
+:is(.publicContentView, body) h5,
+:is(.publicContentView, body) .pageTitle,
+:is(.publicContentView, body) .gadgetTitleH4,
+:is(.publicContentView, body) [class*="EditableArea"] h1,
+:is(.publicContentView, body) [class*="EditableArea"] h2,
+:is(.publicContentView, body) [class*="EditableArea"] h3,
+:is(.publicContentView, body) [class*="EditableArea"] h4 {
   font-family: var(--fx-display);
   font-weight: 600;
   color: var(--navy);
@@ -64,29 +64,29 @@ body.publicContentView {
   line-height: 1.15;
   text-wrap: balance;
 }
-.publicContentView [class*="EditableArea"] h4 font,
-.publicContentView [class*="EditableArea"] h4 strong { font-family: var(--fx-display) !important; }
-.publicContentView [class*="EditableArea"] h4 { text-transform: none; }
+:is(.publicContentView, body) [class*="EditableArea"] h4 font,
+:is(.publicContentView, body) [class*="EditableArea"] h4 strong { font-family: var(--fx-display) !important; }
+:is(.publicContentView, body) [class*="EditableArea"] h4 { text-transform: none; }
 
-.publicContentView .zoneContentOuter a:not(.stylizedButton):not(.fx-btn),
-.publicContentView .zoneHeader2Outer .gadgetContentEditableArea a:not(.stylizedButton) {
+:is(.publicContentView, body) .zoneContentOuter a:not(.stylizedButton):not(.fx-btn),
+:is(.publicContentView, body) :is(.zoneHeader1Outer, .zoneHeader2Outer) .gadgetContentEditableArea a:not(.stylizedButton) {
   color: var(--navy);
   text-decoration: underline;
   text-decoration-color: rgba(45, 53, 145, 0.35);
   text-underline-offset: 3px;
   transition: color .2s, text-decoration-color .2s;
 }
-.publicContentView .zoneContentOuter a:not(.stylizedButton):not(.fx-btn):hover,
-.publicContentView .zoneHeader2Outer .gadgetContentEditableArea a:not(.stylizedButton):hover {
+:is(.publicContentView, body) .zoneContentOuter a:not(.stylizedButton):not(.fx-btn):hover,
+:is(.publicContentView, body) :is(.zoneHeader1Outer, .zoneHeader2Outer) .gadgetContentEditableArea a:not(.stylizedButton):hover {
   color: var(--green-deep);
   text-decoration-color: currentColor;
 }
-.publicContentView :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+:is(.publicContentView, body) :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 
 /* ---------- Full-width zones ---------- */
-.publicContentView .zoneInner,
-.publicContentView .zoneWrap,
-.publicContentView .zoneInner > .WaPlaceHolder { max-width: none; }
+:is(.publicContentView, body) .zoneInner,
+:is(.publicContentView, body) .zoneWrap,
+:is(.publicContentView, body) .zoneInner > .WaPlaceHolder { max-width: none; }
 
 /* ---------- Top notice bar (Home template header zone) ---------- */
 .publicContentView .zoneHeaderOuter { background: var(--navy-deep); }
@@ -331,7 +331,7 @@ body#PAGEID_18202 .zoneContentOuter::before { content: "Give to the Library Camp
 body#PAGEID_18202 .zoneContentWrap::before { content: "Help fund the community share of Newark\2019s new library."; }
 
 /* ---------- Inner page content ---------- */
-.publicContentView .WaPlaceHolderContent { background: transparent !important; }
+:is(.publicContentView, body) .WaPlaceHolderContent { background: transparent !important; }
 body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderContent > div,
 body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetMenuHorizontal)) > div {
   max-width: var(--fx-max);
@@ -343,25 +343,25 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2 > div:empty,
 body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetContent, .WaGadgetMenuHorizontal)) > div { padding: 0 !important; }
 body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetMenuHorizontal)) > div:has(.WaGadgetContent) { padding-bottom: 0 !important; }
 .publicContentView .WaPlaceHolderHeader2 [style*="background-color:#FFFFFF"],
-.publicContentView .WaPlaceHolderContent [style*="background-color:#FFFFFF"] { background-color: transparent !important; }
-.publicContentView .gadgetContentEditableArea { font-size: 17px; line-height: 1.6; }
-.publicContentView .gadgetContentEditableArea p:not([class*="fx-"]) { line-height: 1.6 !important; }
-.publicContentView .gadgetContentEditableArea img:not(.WaContentDivider) { max-width: 100%; height: auto; border-radius: 10px; }
-.publicContentView a:has(> img) { text-decoration: none !important; }
-.publicContentView .gadgetContentEditableArea ul { padding-left: 1.25em; }
-.publicContentView .gadgetContentEditableArea li { margin-bottom: .45em; }
-.publicContentView .gadgetContentEditableArea li::marker { color: var(--green-deep); }
-.publicContentView img.WaContentDivider { border-top-color: var(--line) !important; }
+:is(.publicContentView, body) .WaPlaceHolderContent [style*="background-color:#FFFFFF"] { background-color: transparent !important; }
+:is(.publicContentView, body) .gadgetContentEditableArea { font-size: 17px; line-height: 1.6; }
+:is(.publicContentView, body) .gadgetContentEditableArea p:not([class*="fx-"]) { line-height: 1.6 !important; }
+:is(.publicContentView, body) .gadgetContentEditableArea img:not(.WaContentDivider) { max-width: 100%; height: auto; border-radius: 10px; }
+:is(.publicContentView, body) a:has(> img) { text-decoration: none !important; }
+:is(.publicContentView, body) .gadgetContentEditableArea ul { padding-left: 1.25em; }
+:is(.publicContentView, body) .gadgetContentEditableArea li { margin-bottom: .45em; }
+:is(.publicContentView, body) .gadgetContentEditableArea li::marker { color: var(--green-deep); }
+:is(.publicContentView, body) img.WaContentDivider { border-top-color: var(--line) !important; }
 #id_zTGKi1g:not(:has(.WaGadget, .WaGadgetOnly, .WaGadgetFirst)), #id_YwA84LW { display: none; }
 
 /* Buttons created in the Wild Apricot editor */
-.publicContentView a.stylizedButton,
-.publicContentView a.stylizedButton.buttonStyle001,
-.publicContentView a.stylizedButton.buttonStyle002,
-.publicContentView a.stylizedButton.buttonStyle003,
-.publicContentView a.stylizedButton.buttonStyle004,
-.publicContentView input[type="submit"],
-.publicContentView input[type="button"].functionalButton {
+:is(.publicContentView, body) a.stylizedButton,
+:is(.publicContentView, body) a.stylizedButton.buttonStyle001,
+:is(.publicContentView, body) a.stylizedButton.buttonStyle002,
+:is(.publicContentView, body) a.stylizedButton.buttonStyle003,
+:is(.publicContentView, body) a.stylizedButton.buttonStyle004,
+:is(.publicContentView, body) input[type="submit"],
+:is(.publicContentView, body) input[type="button"].functionalButton {
   display: inline-block;
   background: var(--navy) !important;
   background-image: none !important;
@@ -378,17 +378,17 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   cursor: pointer;
   transition: transform .2s var(--fx-ease), background-color .2s, border-color .2s;
 }
-.publicContentView a.stylizedButton font { font-size: inherit !important; color: inherit !important; }
-.publicContentView a.stylizedButton:hover,
-.publicContentView input[type="submit"]:hover { background: var(--navy-deep) !important; border-color: var(--navy-deep) !important; transform: translateY(-1px); }
-.publicContentView a.stylizedButton.buttonStyle002 { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--ink) !important; }
-.publicContentView a.stylizedButton.buttonStyle002:hover { background: #c98923 !important; border-color: #c98923 !important; }
-.publicContentView a.stylizedButton.buttonStyle003 { background: transparent !important; color: var(--navy) !important; }
-.publicContentView a.stylizedButton.buttonStyle003:hover { background: var(--navy) !important; color: #fff !important; }
+:is(.publicContentView, body) a.stylizedButton font { font-size: inherit !important; color: inherit !important; }
+:is(.publicContentView, body) a.stylizedButton:hover,
+:is(.publicContentView, body) input[type="submit"]:hover { background: var(--navy-deep) !important; border-color: var(--navy-deep) !important; transform: translateY(-1px); }
+:is(.publicContentView, body) a.stylizedButton.buttonStyle002 { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--ink) !important; }
+:is(.publicContentView, body) a.stylizedButton.buttonStyle002:hover { background: #c98923 !important; border-color: #c98923 !important; }
+:is(.publicContentView, body) a.stylizedButton.buttonStyle003 { background: transparent !important; color: var(--navy) !important; }
+:is(.publicContentView, body) a.stylizedButton.buttonStyle003:hover { background: var(--navy) !important; color: #fff !important; }
 
 /* News (blog gadget) */
-.publicContentView .WaGadgetBlog ul.boxesList li.boxesListItem,
-.publicContentView .WaGadgetBlog .boxOuterContainer {
+:is(.publicContentView, body) .WaGadgetBlog ul.boxesList li.boxesListItem,
+:is(.publicContentView, body) .WaGadgetBlog .boxOuterContainer {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -396,8 +396,8 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   margin-bottom: 24px;
   box-shadow: 0 1px 2px rgba(21, 23, 28, 0.05);
 }
-.publicContentView .WaGadgetBlog h4.boxHeaderTitle,
-.publicContentView .WaGadgetBlog h4.boxHeaderTitle a {
+:is(.publicContentView, body) .WaGadgetBlog h4.boxHeaderTitle,
+:is(.publicContentView, body) .WaGadgetBlog h4.boxHeaderTitle a {
   font-family: var(--fx-display) !important;
   font-size: 1.6rem !important;
   font-weight: 600 !important;
@@ -407,8 +407,8 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   word-break: normal !important;
   hyphens: manual !important;
 }
-.publicContentView .WaGadgetBlog .boxInfoContainer,
-.publicContentView .WaGadgetBlog .postedOn { color: var(--ink-soft); font-size: 14px; }
+:is(.publicContentView, body) .WaGadgetBlog .boxInfoContainer,
+:is(.publicContentView, body) .WaGadgetBlog .postedOn { color: var(--ink-soft); font-size: 14px; }
 
 /* ============================================================
    Home page
@@ -432,44 +432,77 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 .fx-sec { padding: clamp(56px, 7vw, 104px) 0; }
 .fx-warm { background: var(--paper-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .fx p { margin: 0 0 1.1em; max-width: 64ch; }
-.publicContentView .fx h1, .publicContentView .fx h2, .publicContentView .fx h3 { margin: 0 0 .45em; }
-.publicContentView .fx h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); letter-spacing: -0.01em; }
-.publicContentView .fx h3 { font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); }
+:is(.publicContentView, body) .fx h1, :is(.publicContentView, body) .fx h2, :is(.publicContentView, body) .fx h3 { margin: 0 0 .45em; }
+:is(.publicContentView, body) .fx h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); letter-spacing: -0.01em; }
+:is(.publicContentView, body) .fx h3 { font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); }
 .fx img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
 .fx-lede { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.4rem); line-height: 1.5; color: var(--ink-soft); }
 .fx-kicker { font-weight: 700; font-size: .92rem; color: var(--gold-ink); margin: 0 0 .9em !important; }
 
-/* buttons */
-.publicContentView .fx a.fx-btn {
-  display: inline-flex;
-  align-items: center;
-  font: 700 1rem/1.2 var(--fx-body);
-  padding: .9em 1.6em;
-  border-radius: 4px;
-  border: 1.5px solid transparent;
+/* buttons: one pill system for every .fx-btn (no .publicContentView dependency, so it holds in admin view too) */
+.fx a.fx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 52px; padding: .9em 1.8em;
+  font: 700 1.02rem/1.1 var(--fx-body); letter-spacing: .01em; text-align: center;
+  border-radius: 999px; border: 2px solid transparent;
   text-decoration: none !important;
-  transition: transform .2s var(--fx-ease), background-color .2s, border-color .2s, color .2s;
+  transition: transform .25s var(--fx-ease), box-shadow .25s var(--fx-ease), background-color .2s, border-color .2s, color .2s;
 }
-.publicContentView .fx a.fx-btn:hover { transform: translateY(-2px); }
-.publicContentView .fx a.fx-btn:active { transform: translateY(0); }
-.publicContentView .fx a.fx-btn-gold { background: var(--gold); color: var(--ink) !important; }
-.publicContentView .fx a.fx-btn-gold:hover { background: #f0b455; }
-.publicContentView .fx a.fx-btn-navy { background: var(--navy); color: #fff !important; }
-.publicContentView .fx a.fx-btn-navy:hover { background: var(--navy-deep); }
-.publicContentView .fx a.fx-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, 0.65); }
-.publicContentView .fx a.fx-btn-light:hover { background: #fff; color: var(--navy) !important; border-color: #fff; }
-.publicContentView .fx a.fx-btn-line { color: var(--navy) !important; border-color: var(--navy); }
-.publicContentView .fx a.fx-btn-line:hover { background: var(--navy); color: #fff !important; }
-.publicContentView .fx a.fx-link {
+.fx a.fx-btn:hover { transform: translateY(-3px); }
+.fx a.fx-btn:active { transform: translateY(0); }
+.fx a.fx-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+/* primary actions get an arrow that nudges on hover */
+.fx a.fx-btn-gold::after,
+.fx a.fx-btn-navy::after { content: "\2192"; font-size: 1.15em; line-height: 1; transition: transform .25s var(--fx-ease); }
+.fx a.fx-btn-gold:hover::after,
+.fx a.fx-btn-navy:hover::after { transform: translateX(4px); }
+.fx a.fx-btn-gold {
+  background: var(--gold) !important; color: #1b1d3a !important;
+  box-shadow: 0 10px 24px -8px rgba(230, 164, 60, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.fx a.fx-btn-gold:hover {
+  background: #f0b455 !important;
+  box-shadow: 0 16px 32px -10px rgba(230, 164, 60, .75), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.fx a.fx-btn-navy {
+  background: var(--navy) !important; color: #fff !important;
+  box-shadow: 0 10px 24px -10px rgba(45, 53, 145, .6);
+}
+.fx a.fx-btn-navy:hover { background: var(--navy-deep) !important; box-shadow: 0 16px 30px -12px rgba(45, 53, 145, .7); }
+/* secondary on dark backgrounds: frosted glass outline */
+.fx a.fx-btn-light {
+  color: #fff !important; background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .7) !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.fx a.fx-btn-light:hover {
+  background: #fff !important; color: var(--navy) !important; border-color: #fff !important;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+}
+/* secondary on light backgrounds: navy outline that fills on hover */
+.fx a.fx-btn-line {
+  color: var(--navy) !important; background: rgba(45, 53, 145, .04) !important;
+  border-color: var(--navy) !important;
+}
+.fx a.fx-btn-line:hover {
+  background: var(--navy) !important; color: #fff !important;
+  box-shadow: 0 14px 28px -12px rgba(45, 53, 145, .55);
+}
+.fx a.fx-btn-sm { min-height: 42px; padding: .65em 1.35em; font-size: .94rem; }
+@media (prefers-reduced-motion: reduce) {
+  .fx a.fx-btn, .fx a.fx-btn::after { transition: none; }
+  .fx a.fx-btn:hover, .fx a.fx-btn:hover::after { transform: none; }
+}
+:is(.publicContentView, body) .fx a.fx-link {
   display: inline-flex; align-items: center; gap: .5em;
   font-weight: 700; color: var(--navy) !important; text-decoration: none !important;
 }
-.publicContentView .fx a.fx-link::after {
+:is(.publicContentView, body) .fx a.fx-link::after {
   content: ""; width: 1.5em; height: 1.5px; background: currentColor;
   transition: width .3s var(--fx-ease);
 }
-.publicContentView .fx a.fx-link:hover::after { width: 2.6em; }
-.publicContentView .fx a.fx-link-light { color: #fff !important; }
+:is(.publicContentView, body) .fx a.fx-link:hover::after { width: 2.6em; }
+:is(.publicContentView, body) .fx a.fx-link-light { color: #fff !important; }
 
 /* hero */
 .fx-hero {
@@ -491,7 +524,7 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 }
 .fx-hero-content { position: relative; width: 100%; padding-top: 120px; padding-bottom: clamp(40px, 6vw, 80px); }
 .fx .fx-hero h1,
-.publicContentView .fx .fx-hero h1 {
+:is(.publicContentView, body) .fx .fx-hero h1 {
   color: #fff !important; /* white in admin/edit view too, where WA drops .publicContentView */
   font-weight: 500;
   font-size: clamp(2.7rem, 1.8rem + 4.2vw, 5.4rem);
@@ -503,46 +536,12 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 .fx-hero .fx-kicker { color: var(--gold) !important; }
 .fx-hero .fx-lede { color: rgba(255, 255, 255, 0.9) !important; max-width: 46ch; }
 .fx-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.6rem; }
-/* hero call-to-action buttons (no .publicContentView dependency, so they hold in admin view too) */
+/* hero call-to-action layout */
 .fx .fx-hero .fx-actions { gap: 16px; margin-top: 2rem; }
-.fx .fx-hero .fx-actions a.fx-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
-  min-height: 54px; padding: .95em 1.9em;
-  font: 700 1.05rem/1.1 var(--fx-body); letter-spacing: .01em;
-  border-radius: 999px; border: 2px solid transparent;
-  text-decoration: none !important;
-  transition: transform .25s var(--fx-ease), box-shadow .25s var(--fx-ease), background-color .2s, border-color .2s, color .2s;
-}
-.fx .fx-hero .fx-actions a.fx-btn-gold {
-  background: var(--gold) !important; color: #1b1d3a !important;
-  box-shadow: 0 10px 24px -8px rgba(230, 164, 60, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
-}
-.fx .fx-hero .fx-actions a.fx-btn-gold::after {
-  content: "\2192"; font-size: 1.15em; line-height: 1;
-  transition: transform .25s var(--fx-ease);
-}
-.fx .fx-hero .fx-actions a.fx-btn-gold:hover {
-  background: #f0b455 !important; transform: translateY(-3px);
-  box-shadow: 0 16px 32px -10px rgba(230, 164, 60, .75), inset 0 1px 0 rgba(255, 255, 255, .4);
-}
-.fx .fx-hero .fx-actions a.fx-btn-gold:hover::after { transform: translateX(4px); }
-.fx .fx-hero .fx-actions a.fx-btn-light {
-  color: #fff !important; background: rgba(255, 255, 255, .12) !important;
-  border-color: rgba(255, 255, 255, .7);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.fx .fx-hero .fx-actions a.fx-btn-light:hover {
-  background: #fff !important; color: var(--navy) !important; border-color: #fff;
-  transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
-}
-.fx .fx-hero .fx-actions a.fx-btn:active { transform: translateY(0); }
-.fx .fx-hero .fx-actions a.fx-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fx .fx-hero .fx-actions a.fx-btn { min-height: 54px; padding: .95em 1.9em; font-size: 1.05rem; }
+.fx .fx-hero .fx-actions a.fx-btn:focus-visible { outline-color: #fff; }
 @media (max-width: 480px) {
-  .fx .fx-hero .fx-actions a.fx-btn { flex: 1 1 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fx .fx-hero .fx-actions a.fx-btn, .fx .fx-hero .fx-actions a.fx-btn::after { transition: none; }
-  .fx .fx-hero .fx-actions a.fx-btn:hover, .fx .fx-hero .fx-actions a.fx-btn:hover::after { transform: none; }
+  .fx .fx-actions a.fx-btn { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -580,11 +579,11 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   transition: transform 1.2s var(--fx-ease);
 }
 .fx-campaign:hover .fx-campaign-figure img { transform: scale(1.04); }
-.publicContentView .fx p.fx-stat { font: 500 clamp(3rem, 1.8rem + 4.6vw, 5.2rem)/1 var(--fx-display) !important; letter-spacing: -0.02em; margin: 0 0 .2em; color: #fff; white-space: nowrap; }
+:is(.publicContentView, body) .fx p.fx-stat { font: 500 clamp(3rem, 1.8rem + 4.6vw, 5.2rem)/1 var(--fx-display) !important; letter-spacing: -0.02em; margin: 0 0 .2em; color: #fff; white-space: nowrap; }
 .fx-campaign-body p { color: rgba(255, 255, 255, 0.82); }
 .fx-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.publicContentView .fx p.fx-fact-name { font: 600 1.3rem/1.2 var(--fx-display) !important; color: var(--gold); margin: 0 0 .25em !important; }
-.publicContentView .fx p.fx-fact-note { font-size: .9rem; line-height: 1.45; margin: 0 !important; }
+:is(.publicContentView, body) .fx p.fx-fact-name { font: 600 1.3rem/1.2 var(--fx-display) !important; color: var(--gold); margin: 0 0 .25em !important; }
+:is(.publicContentView, body) .fx p.fx-fact-note { font-size: .9rem; line-height: 1.45; margin: 0 !important; }
 @media (max-width: 860px) {
   .fx-campaign { grid-template-columns: 1fr; }
   .fx-campaign-figure { min-height: 220px; order: -1; }
@@ -593,7 +592,7 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 
 /* events */
 .fx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
-.publicContentView .fx .fx-head h2 { margin: 0; }
+:is(.publicContentView, body) .fx .fx-head h2 { margin: 0; }
 .fx-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .fx-card {
   background: #fff;
@@ -605,7 +604,7 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   transition: transform .3s var(--fx-ease), box-shadow .3s var(--fx-ease), border-color .3s;
 }
 .fx-card:hover { transform: translateY(-4px); border-color: #cfcdc3; box-shadow: 0 24px 40px -28px rgba(21, 23, 28, 0.45); }
-.publicContentView .fx p.fx-card-when { font: 600 1rem/1.2 var(--fx-display) !important; color: var(--gold-ink); margin: 0 0 .7em !important; }
+:is(.publicContentView, body) .fx p.fx-card-when { font: 600 1rem/1.2 var(--fx-display) !important; color: var(--gold-ink); margin: 0 0 .7em !important; }
 .fx-card p { color: var(--ink-soft); font-size: .98rem; }
 .fx-card-meta { display: flex; justify-content: space-between; gap: 12px; font-size: .86rem !important; margin: auto 0 0 !important; padding-top: 14px; border-top: 1px solid var(--line); }
 @media (max-width: 900px) { .fx-cards { grid-template-columns: 1fr; } }
@@ -616,7 +615,7 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 .fx-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 1.2s var(--fx-ease); }
 .fx-photo:hover img { transform: scale(1.03); }
 .fx-callout { background: var(--navy); color: #fff; border-radius: 12px; padding: clamp(24px, 3.5vw, 40px); }
-.publicContentView .fx .fx-callout h3 { color: #fff; }
+:is(.publicContentView, body) .fx .fx-callout h3 { color: #fff; }
 .fx-callout p { color: rgba(255, 255, 255, 0.85); }
 @media (max-width: 860px) { .fx-photo-row { grid-template-columns: 1fr; } }
 
@@ -629,17 +628,17 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   color: #fff;
   justify-content: flex-end;
   background:
-    linear-gradient(180deg, rgba(21, 23, 28, 0.45), rgba(21, 23, 28, 0.9)),
+    linear-gradient(180deg, rgba(21, 23, 28, 0.62), rgba(21, 23, 28, 0.92)),
     url('https://kirans0615.github.io/friends-of-newark-library/assets/images/photos/community-storytime.jpg') center / cover no-repeat;
 }
 .fx-tile-volunteer p { flex: 0 0 auto; color: rgba(255, 255, 255, 0.9); }
-.publicContentView .fx .fx-tile-volunteer h3 { color: #fff; }
+:is(.publicContentView, body) .fx .fx-tile-volunteer h3 { color: #fff; }
 .fx-tile-give { grid-column: 1 / -1; min-height: 0; background: var(--navy); color: #fff; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .fx-tile-give p { margin: 0; color: rgba(255, 255, 255, 0.85); }
-.publicContentView .fx .fx-tile-give h3 { color: #fff; }
+:is(.publicContentView, body) .fx .fx-tile-give h3 { color: #fff; }
 .fx-tile-tag { font-weight: 700; font-size: .88rem; color: var(--green-deep); margin: 0 0 .6em !important; flex: 0 0 auto !important; }
 .fx-tile-volunteer .fx-tile-tag { color: var(--gold); }
-.fx-renew { margin: 28px 0 0 !important; color: var(--ink-soft); font-size: .98rem; max-width: none !important; }
+.fx-renew { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 28px 0 0 !important; color: var(--ink-soft); font-size: .98rem; max-width: none !important; }
 @media (max-width: 760px) { .fx-involve { grid-template-columns: 1fr; } }
 
 /* scroll reveal (progressive enhancement, no JavaScript) */
@@ -692,11 +691,11 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 /* ============================================================
    Footer
    ============================================================ */
-.publicContentView .zoneFooterOuter,
-.publicContentView .zoneFooter1Outer,
-.publicContentView .zoneBranding { background: var(--ink) !important; }
-.publicContentView .WaPlaceHolderFooter { background: transparent !important; color: rgba(255, 255, 255, 0.8); }
-.publicContentView .WaPlaceHolderFooter > div {
+:is(.publicContentView, body) .zoneFooterOuter,
+:is(.publicContentView, body) .zoneFooter1Outer,
+:is(.publicContentView, body) .zoneBranding { background: var(--ink) !important; }
+:is(.publicContentView, body) .WaPlaceHolderFooter { background: transparent !important; color: rgba(255, 255, 255, 0.8); }
+:is(.publicContentView, body) .WaPlaceHolderFooter > div {
   max-width: var(--fx-max);
   margin: 0 auto;
   padding: clamp(48px, 6vw, 76px) var(--fx-gutter) 0 !important;
@@ -716,10 +715,10 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   color: rgba(255, 255, 255, 0.55);
 }
 .fx-foot { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 40px; }
-.publicContentView .fx-foot img { height: 50px !important; width: auto !important; filter: brightness(0) invert(1); margin: 0 0 16px; border-radius: 0 !important; }
+:is(.publicContentView, body) .fx-foot img { height: 50px !important; width: auto !important; filter: brightness(0) invert(1); margin: 0 0 16px; border-radius: 0 !important; }
 .fx-foot p { color: rgba(255, 255, 255, 0.65); font-size: 15px; line-height: 1.55 !important; max-width: 32ch; margin: 0 0 .9em; }
-.publicContentView .WaPlaceHolderFooter h4,
-.publicContentView .WaPlaceHolderFooter [class*="EditableArea"] h4 {
+:is(.publicContentView, body) .WaPlaceHolderFooter h4,
+:is(.publicContentView, body) .WaPlaceHolderFooter [class*="EditableArea"] h4 {
   font: 700 13.5px/1.2 var(--fx-body);
   color: #fff;
   letter-spacing: .03em;
@@ -728,16 +727,16 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 }
 .fx-foot ul { list-style: none; margin: 0; padding: 0 !important; }
 .fx-foot li { margin: 0 0 10px !important; font-size: 15.5px; }
-.publicContentView .WaPlaceHolderFooter a { color: rgba(255, 255, 255, 0.82) !important; text-decoration: none; transition: color .2s; }
-.publicContentView .WaPlaceHolderFooter a:hover { color: var(--gold) !important; text-decoration: underline; text-underline-offset: 3px; }
+:is(.publicContentView, body) .WaPlaceHolderFooter a { color: rgba(255, 255, 255, 0.82) !important; text-decoration: none; transition: color .2s; }
+:is(.publicContentView, body) .WaPlaceHolderFooter a:hover { color: var(--gold) !important; text-decoration: underline; text-underline-offset: 3px; }
 /* existing contact gadget: make it readable on the dark footer */
 #id_qaEYYpN, #id_qaEYYpN * { color: rgba(255, 255, 255, 0.82) !important; font-family: var(--fx-body) !important; line-height: 1.5 !important; }
 #id_qaEYYpN p { font-size: 15.5px !important; margin: 0 0 6px !important; overflow-wrap: anywhere; }
 #id_qaEYYpN p:has(> br:only-child), #id_qaEYYpN p:first-child:not(:has(a)):has(br) { display: none; }
 #id_qaEYYpN p font[style*="24px"] { font: 700 13.5px/1.2 var(--fx-body) !important; color: #fff !important; letter-spacing: .03em; display: inline-block; margin: 6px 0 10px; }
 #id_qaEYYpN p:nth-child(2) font[style*="24px"]::after { content: ""; }
-.publicContentView .WaPlaceHolderFooter .WaGadgetSocialProfile { margin-top: 14px; }
-.publicContentView .zoneBranding .zoneInner { max-width: var(--fx-max); margin: 0 auto; padding: 0 var(--fx-gutter) 28px; box-sizing: border-box; text-align: left; }
+:is(.publicContentView, body) .WaPlaceHolderFooter .WaGadgetSocialProfile { margin-top: 14px; }
+:is(.publicContentView, body) .zoneBranding .zoneInner { max-width: var(--fx-max); margin: 0 auto; padding: 0 var(--fx-gutter) 28px; box-sizing: border-box; text-align: left; }
 .publicContentView #idFooterPoweredByContainer { text-align: left; margin: 0 !important; padding: 0 !important; }
 .publicContentView #idFooterPoweredByWA, .publicContentView #idFooterPoweredByWA a { color: rgba(255, 255, 255, 0.4) !important; font-size: 12.5px; }
 @media (max-width: 900px) {
@@ -788,7 +787,7 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   padding: 9px 0;
 }
 #id_CiBWQu3 > div { display: flex; align-items: center; gap: 14px; }
-.publicContentView .zoneFooterOuter:not(:has(.WaPlaceHolderFooter)) .zoneFooter::before {
+:is(.publicContentView, body) .zoneFooterOuter:not(:has(.WaPlaceHolderFooter)) .zoneFooter::before {
   content: "\00a9  Friends of the Newark Free Library. A 501(c)(3) nonprofit.  PO Box 5539, Newark, DE 19714";
   display: block;
   max-width: var(--fx-max);
@@ -800,8 +799,8 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 }
 
 /* Gadget titles set in the Wild Apricot editor */
-.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle h4,
-.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle h4 strong {
+:is(.publicContentView, body) [class*="gadgetStyle"] .gadgetStyleTitle h4,
+:is(.publicContentView, body) [class*="gadgetStyle"] .gadgetStyleTitle h4 strong {
   font-family: var(--fx-display) !important;
   font-weight: 600 !important;
   font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem) !important;
@@ -811,8 +810,8 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   hyphens: manual !important;
   line-height: 1.15 !important;
 }
-.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle { background: transparent !important; border: 0 !important; padding-left: 0 !important; }
-.publicContentView [style*="Roboto Condensed"] { font-family: inherit !important; }
+:is(.publicContentView, body) [class*="gadgetStyle"] .gadgetStyleTitle { background: transparent !important; border: 0 !important; padding-left: 0 !important; }
+:is(.publicContentView, body) [style*="Roboto Condensed"] { font-family: inherit !important; }
 #id_dCf3SHL { background-color: transparent !important; }
 #id_dCf3SHL > .gadgetStyleBody { padding: 0 !important; }
 #id_dCf3SHL img { width: 100%; border-radius: 14px !important; box-shadow: 0 40px 70px -40px rgba(30, 37, 102, 0.55); }
@@ -888,29 +887,56 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
   background: transparent !important;
 }
 .publicContentView .zoneHeaderOuter .WaGadgetCustomMenu a:hover { color: var(--gold) !important; }
-.publicContentView .WaGadgetBreadcrumbs, .publicContentView .WaGadgetBreadcrumbs a { font-size: 13.5px; color: var(--ink-soft); }
+:is(.publicContentView, body) .WaGadgetBreadcrumbs, :is(.publicContentView, body) .WaGadgetBreadcrumbs a { font-size: 13.5px; color: var(--ink-soft); }
 
 
 /* v5.2 small fixes */
-.publicContentView .gadgetContentEditableArea [style*="white-space: pre"] { white-space: normal !important; }
-.publicContentView a[href^="mailto:"] { overflow-wrap: anywhere; }
+:is(.publicContentView, body) .gadgetContentEditableArea [style*="white-space: pre"] { white-space: normal !important; }
+:is(.publicContentView, body) a[href^="mailto:"] { overflow-wrap: anywhere; }
 .publicContentView .zoneHeader1Outer .gadgetContentEditableArea a:not(.stylizedButton) { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(45, 53, 145, 0.35); text-underline-offset: 3px; }
 .publicContentView .zoneHeader1Outer .gadgetContentEditableArea a:not(.stylizedButton):hover { color: var(--green-deep); }
 
 /* v5.3 fixes from the full-site check */
-.publicContentView .gadgetContentEditableArea iframe, .publicContentView .WaGadgetCustomHTML iframe { max-width: 100%; }
-.publicContentView .gadgetContentEditableArea a { overflow-wrap: anywhere; }
+:is(.publicContentView, body) .gadgetContentEditableArea iframe, :is(.publicContentView, body) .WaGadgetCustomHTML iframe { max-width: 100%; }
+:is(.publicContentView, body) .gadgetContentEditableArea a { overflow-wrap: anywhere; }
 /* headings the editors typed in lower or mixed case relied on the old theme to capitalise them */
-.publicContentView .zoneContentOuter .gadgetContentEditableArea h4:not([class*="fx-"]),
+:is(.publicContentView, body) .zoneContentOuter .gadgetContentEditableArea h4:not([class*="fx-"]),
 .publicContentView .zoneHeader1Outer .gadgetContentEditableArea h4,
 .publicContentView .zoneHeader2Outer .gadgetContentEditableArea h4 { text-transform: uppercase; letter-spacing: .02em; font-size: 1.25rem; }
-.publicContentView .fx h4, .publicContentView .fx h3, .publicContentView .fx h2 { text-transform: none; }
+:is(.publicContentView, body) .fx h4, :is(.publicContentView, body) .fx h3, :is(.publicContentView, body) .fx h2 { text-transform: none; }
 @media (min-width: 617px) and (max-width: 900px) {
   .publicContentView .zoneHeader1Outer, .publicContentView .zoneHeader2Outer:has(.WaGadgetMenuHorizontal), .publicContentView .WaPlaceHolderHeader1 > div > .WaGadgetMenuHorizontal:not(.WaGadgetOnly) { position: static; }
   .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a { font-size: 13px; padding: 8px 7px; }
 }
 
 /* v5.4 */
-.publicContentView .gadgetContentEditableArea p, .publicContentView .gadgetContentEditableArea font, .publicContentView .gadgetContentEditableArea span { overflow-wrap: anywhere; }
+:is(.publicContentView, body) .gadgetContentEditableArea p, :is(.publicContentView, body) .gadgetContentEditableArea font, :is(.publicContentView, body) .gadgetContentEditableArea span { overflow-wrap: anywhere; }
 #PAGEID_18095 h4.gadgetTitleH4 { text-transform: lowercase !important; }
 #PAGEID_18095 h4.gadgetTitleH4::first-letter { text-transform: uppercase !important; }
+
+.fx-mission-text .fx-btn { margin-top: .4rem; }
+
+/* ===== Readability fixes (2026-12-21 site-wide contrast audit) ===== */
+/* Text in content gadgets placed in the dark top band (system/member pages, e.g. event announcements) */
+.publicContentView .zoneHeaderOuter .WaGadgetContent :is(h1, h2, h3, h4, h5, h6, p, font, span, strong, em, b, i, li, div) { color: #fff !important; }
+.publicContentView .zoneHeaderOuter .WaGadgetContent a { color: var(--gold) !important; }
+/* Older text gadgets in the dark footer (system/member page templates) */
+:is(.publicContentView, body) .zoneFooterOuter .WaGadgetContent:not(:has(.fx-foot)) :is(h1, h2, h3, h4, h5, h6, p, font, span, strong, em, b, i, li, td, div) { color: rgba(255, 255, 255, .88) !important; }
+:is(.publicContentView, body) .zoneFooterOuter .WaGadgetContent:not(:has(.fx-foot)) a { color: #fff !important; text-decoration: underline; }
+/* Leftover Wild Apricot placeholder ("Welcome to your new Wild Apricot website"), white on white */
+#id_RCXzf2r { display: none !important; }
+/* System-page menu: a bit larger and easier to hit */
+.publicContentView .WaGadgetCustomMenu ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.publicContentView .WaGadgetCustomMenu a { color: #fff !important; font-size: 15px !important; font-weight: 600 !important; }
+.publicContentView .WaGadgetCustomMenu a:hover { color: var(--gold) !important; }
+/* Faint gray meta text: photo captions, post dates, current breadcrumb */
+:is(.publicContentView, body) p.caption,
+:is(.publicContentView, body) .WaGadgetBlog .postedOn,
+:is(.publicContentView, body) .WaGadgetBlog .postedOn *,
+:is(.publicContentView, body) .WaGadgetBlog .boxHeaderContainer h5 span,
+:is(.publicContentView, body) .WaGadgetBreadcrumbs li.last { color: var(--ink-soft) !important; }
+/* Pink heading text on the Events page (#f6989d on near-white) */
+:is(.publicContentView, body) font[color="#f6989d" i],
+:is(.publicContentView, body) font[color="#F6989D"] { color: #b3263e !important; }
+/* Logged-in (admin) view keeps Wild Apricot's own menu layout; swap its turquoise bar for brand navy so menu text stays readable */
+body:not(.publicContentView) .WaGadgetMenuHorizontal :is(ul.firstLevel, .menuButton) { background-color: var(--navy) !important; }
