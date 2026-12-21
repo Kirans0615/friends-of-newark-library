@@ -231,10 +231,9 @@
 
   /* ---------- Forms ----------
    * Every form submits somewhere real:
-   *  - Giving and membership forms redirect to the matching Wild Apricot
-   *    page — the system that already runs our dues, donations, event
-   *    tickets, and connected email blast, and stays the system of record
-   *    for anything touching money or mail (see README.md).
+   *  - Giving and membership forms redirect to the matching Zeffy page,
+   *    the same payment forms the Friends' existing site already uses
+   *    (see README.md).
    *  - Volunteer, contact, and newsletter forms POST to a form endpoint
    *    (e.g. Formspree) and show a confirmation only after it succeeds.
    * Any URL left blank below falls back to an honest alternative: the
@@ -245,12 +244,13 @@
   var SITE = {
     email: "FriendsofNewarkFreeLibrary@gmail.com",
     mailingAddress: "Friends of the Newark Free Library, PO Box 5539, Newark, DE 19714",
-    // Paste each Wild Apricot page URL here once it exists (three separate
-    // pages so Library Campaign and Annual Appeal totals are never combined).
-    wildApricot: {
-      campaign: "",
+    // Zeffy page URLs, taken from the Friends' existing site. Separate
+    // pages so Library Campaign and Annual Appeal totals are never combined.
+    // No Annual Appeal form exists on Zeffy yet; blank falls back to mail.
+    zeffy: {
+      campaign: "https://www.zeffy.com/donation-form/friends-of-the-newark-free-library-capital-campaign",
       annual: "",
-      membership: ""
+      membership: "https://www.zeffy.com/ticketing/friends-of-the-newark-free-library-memberships--2025"
     },
     // Form endpoints that accept a POST and reply with JSON
     // (e.g. "https://formspree.io/f/xxxxxxx").
@@ -359,7 +359,7 @@
     });
   }
 
-  // Giving & membership: redirect to the matching Wild Apricot page.
+  // Giving & membership: redirect to the matching Zeffy page.
   function initGivingForm(formSelector, statusSelector, key, subject, noUrlHtml, useMailto) {
     var form = document.querySelector(formSelector);
     if (!form) return;
@@ -367,9 +367,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!validate(form)) return;
-      var url = SITE.wildApricot[key];
+      var url = SITE.zeffy[key];
       if (url) {
-        setStatus(status, "info", "Taking you to our secure Wild Apricot page to finish&hellip;");
+        setStatus(status, "info", "Taking you to our secure Zeffy page to finish&hellip;");
         window.location.href = url;
         return;
       }

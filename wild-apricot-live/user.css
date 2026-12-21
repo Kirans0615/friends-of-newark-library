@@ -1,0 +1,873 @@
+/* ============================================================
+   Friends of the Newark Free Library — site design system (v5)
+   Navy / green / gold from the logo. Fraunces display, Public Sans text.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --navy: #2d3591;
+  --navy-deep: #1e2566;
+  --green: #78b042;
+  --green-deep: #4a7a26;
+  --gold: #e6a43c;
+  --gold-ink: #93600f;
+  --ink: #15171c;
+  --ink-soft: #4b4f58;
+  --paper: #fafaf8;
+  --paper-warm: #f3f1ea;
+  --line: #e3e1d9;
+  --fx-max: 1160px;
+  --fx-gutter: clamp(20px, 4vw, 48px);
+  --fx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fx-display: "Fraunces", Georgia, serif;
+  --fx-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fx-img: https://kirans0615.github.io/friends-of-newark-library/assets/images;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Base ---------- */
+body.publicContentView {
+  font-family: var(--fx-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+.publicContentView .mLayout { background: var(--paper); }
+.publicContentView p,
+.publicContentView li,
+.publicContentView td { font-family: var(--fx-body); }
+.publicContentView font[face] { font-family: inherit !important; }
+.publicContentView font[color="#275148"],
+.publicContentView font[color="#3F8BAD"],
+.publicContentView font[color="#40625a"] { color: var(--navy) !important; }
+
+.publicContentView h1,
+.publicContentView h2,
+.publicContentView h3,
+.publicContentView h4,
+.publicContentView h5,
+.publicContentView .pageTitle,
+.publicContentView .gadgetTitleH4,
+.publicContentView [class*="EditableArea"] h1,
+.publicContentView [class*="EditableArea"] h2,
+.publicContentView [class*="EditableArea"] h3,
+.publicContentView [class*="EditableArea"] h4 {
+  font-family: var(--fx-display);
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.publicContentView [class*="EditableArea"] h4 font,
+.publicContentView [class*="EditableArea"] h4 strong { font-family: var(--fx-display) !important; }
+.publicContentView [class*="EditableArea"] h4 { text-transform: none; }
+
+.publicContentView .zoneContentOuter a:not(.stylizedButton):not(.fx-btn),
+.publicContentView .zoneHeader2Outer .gadgetContentEditableArea a:not(.stylizedButton) {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(45, 53, 145, 0.35);
+  text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.publicContentView .zoneContentOuter a:not(.stylizedButton):not(.fx-btn):hover,
+.publicContentView .zoneHeader2Outer .gadgetContentEditableArea a:not(.stylizedButton):hover {
+  color: var(--green-deep);
+  text-decoration-color: currentColor;
+}
+.publicContentView :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Full-width zones ---------- */
+.publicContentView .zoneInner,
+.publicContentView .zoneWrap,
+.publicContentView .zoneInner > .WaPlaceHolder { max-width: none; }
+
+/* ---------- Top notice bar (Home template header zone) ---------- */
+.publicContentView .zoneHeaderOuter { background: var(--navy-deep); }
+.publicContentView .WaPlaceHolderHeader > div {
+  padding: 0 var(--fx-gutter) !important;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+#id_z9FGUzH { flex: 1 1 auto; margin: 0; background-image: none !important; }
+#id_z9FGUzH p { display: none; }
+#id_z9FGUzH .gadgetStyleBody::before {
+  content: "The Newark Free Library building is closed while its new home is under construction.";
+  display: block;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  line-height: 1.35;
+  padding: 9px 0;
+}
+#id_nsqd63V { flex: 0 0 auto; margin: 0; }
+#id_nsqd63V > table, #id_nsqd63V > table > tbody, #id_nsqd63V > table > tbody > tr { display: block; width: auto; }
+#id_nsqd63V td.WaLayoutItem { display: block; width: auto !important; }
+#id_LvbRFia, #id_vXC7dVw, #id_nsqd63V td.WaLayoutSeparator { display: none !important; }
+#id_GBqr1nF > div { display: flex; align-items: center; gap: 14px; }
+.publicContentView .WaGadgetLoginButton,
+.publicContentView .WaGadgetSiteSearch { margin: 0 !important; }
+.publicContentView .WaGadgetLoginButton .loginBoxLinkButton,
+.publicContentView .WaGadgetLoginButton a.loginBoxLinkButton {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #fff !important;
+  font: 600 13px/1 var(--fx-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  padding: 7px 14px !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  height: auto !important;
+  min-width: 0 !important;
+  transition: background-color .2s, color .2s;
+}
+.publicContentView .WaGadgetLoginButton, .publicContentView .WaGadgetLoginButton a, .publicContentView .WaGadgetLoginButton span { color: #fff !important; font-size: 13px; }
+.publicContentView .WaGadgetLoginButton a.loginBoxLinkButton:hover { background: #fff !important; color: var(--navy-deep) !important; }
+.publicContentView .WaGadgetSiteSearch .searchBoxField {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+  font: 400 13px/1 var(--fx-body) !important;
+  height: 29px !important;
+  padding: 0 10px !important;
+  width: 150px !important;
+  box-shadow: none !important;
+}
+.publicContentView .WaGadgetSiteSearch .searchBoxField::placeholder { color: rgba(255, 255, 255, 0.7); }
+@media (max-width: 720px) {
+  .publicContentView .WaGadgetSiteSearch { display: none; }
+}
+
+/* ---------- Main navigation ---------- */
+.publicContentView .zoneHeader1Outer,
+.publicContentView .zoneHeader2Outer:has(.WaGadgetMenuHorizontal) {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(250, 250, 248, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.publicContentView .WaPlaceHolderHeader1 > div,
+.publicContentView .WaPlaceHolderHeader2:has(.WaGadgetMenuHorizontal) > div { padding: 0 !important; }
+.publicContentView .WaGadgetMenuHorizontal { background: transparent !important; margin: 0 !important; }
+.publicContentView .WaGadgetMenuHorizontal .menuInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--fx-gutter);
+  box-sizing: border-box;
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel { background: transparent !important; }
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a {
+  text-transform: none;
+  font: 600 14px/1.2 var(--fx-body);
+  letter-spacing: 0;
+  color: var(--ink) !important;
+  text-shadow: none;
+  padding: 10px 9px;
+  background: transparent !important;
+  transition: color .2s;
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a > span {
+  display: inline-block;
+  height: auto;
+  padding: 0 0 4px;
+  letter-spacing: 0;
+  background: linear-gradient(var(--green-deep), var(--green-deep)) left bottom / 0 2px no-repeat;
+  transition: background-size .3s var(--fx-ease);
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item:hover > a > span,
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.sel > .item > a > span { background-size: 100% 2px; }
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.sel > .item > a { color: var(--navy) !important; }
+
+@media (min-width: 617px) {
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel {
+    display: flex !important;
+    align-items: center;
+    gap: 2px;
+    min-height: 70px;
+    width: 100%;
+  }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li { display: block; flex: 0 0 auto; }
+  /* The Home item becomes the logo */
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:first-child { margin-right: auto; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:first-child > .item > a[title="Home"] {
+    width: 132px;
+    height: 46px;
+    padding: 0;
+    background: url('/resources/Pictures/FNFL%20Logo%20Color.png') left center / contain no-repeat !important;
+  }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:first-child > .item > a[title="Home"] > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; background: none;
+  }
+  /* Campaign Donations is the call to action */
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:has(> .item > a[href$="/page-18202"]) { order: 50; margin-left: 10px; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a[href$="/page-18202"] {
+    background: var(--navy) !important;
+    color: #fff !important;
+    border-radius: 4px;
+    padding: 12px 18px;
+    font-weight: 700;
+    transition: background-color .2s, transform .2s var(--fx-ease);
+  }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a[href$="/page-18202"]:hover { background: var(--navy-deep) !important; transform: translateY(-1px); }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a[href$="/page-18202"] > span { background: none; padding: 0; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.phantom { order: 40; }
+}
+/* overflow ("more") item and dropdowns */
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.phantom > .item > a {
+  font: 400 26px/1 var(--fx-body);
+  color: var(--navy) !important;
+  padding: 8px 12px 10px;
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.phantom > .item > a > span { background: none; height: auto; padding: 0; }
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul ul {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -18px rgba(21, 23, 28, 0.35);
+  padding: 8px;
+  min-width: 230px;
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul ul li > .item > a,
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li.phantom > .item ul a {
+  text-transform: none;
+  font: 600 14.5px/1.3 var(--fx-body);
+  color: var(--ink) !important;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-shadow: none;
+}
+.publicContentView .WaGadgetMenuHorizontal .menuInner ul ul li > .item:hover > a { background: var(--paper-warm) !important; color: var(--navy) !important; }
+
+@media (max-width: 616px) {
+  .publicContentView .WaGadgetMenuHorizontal .menuInner {
+    min-height: 62px;
+    background: url('/resources/Pictures/FNFL%20Logo%20Color.png') 20px center / auto 40px no-repeat;
+    padding: 0;
+  }
+  .publicContentView .WaGadgetMenuHorizontal[class*=menuStyle] .menuInner .menuButton {
+    background: transparent !important;
+    height: 62px;
+    padding: 0 20px;
+    text-align: right;
+    text-shadow: none;
+    font-size: 38px;
+    line-height: 58px;
+  }
+  .publicContentView .WaGadgetMenuHorizontal[class*=menuStyle] .menuInner .menuButton:before { color: var(--navy); }
+  .publicContentView .WaGadgetMenuHorizontal[class*=menuStyle] .menuInner ul.firstLevel {
+    background: #fff !important;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 24px 40px -20px rgba(21, 23, 28, 0.4);
+    padding: 8px 0 14px;
+  }
+  .publicContentView .WaGadgetMenuHorizontal[class*=menuStyle] .menuInner ul.firstLevel > li > .item > a { font-size: 17px; padding: 13px 24px; }
+}
+
+/* ---------- Page title band (inner pages) ---------- */
+body:where(.publicContentView:not(#PAGEID_18091):not(#PAGEID_18204):not(#PAGEID_18202):not(#PAGEID_18162)) .zoneHeader2Outer,
+body#PAGEID_18204 .zoneContentOuter,
+body#PAGEID_18202 .zoneContentOuter { position: relative; }
+
+body:where(.publicContentView:not(#PAGEID_18091):not(#PAGEID_18204):not(#PAGEID_18202):not(#PAGEID_18162)) .zoneHeader2Outer::before,
+body#PAGEID_18204 .zoneContentOuter::before,
+body#PAGEID_18202 .zoneContentOuter::before {
+  content: "Friends of the Newark Free Library";
+  display: block;
+  box-sizing: border-box;
+  padding: clamp(56px, 8vw, 104px) max(var(--fx-gutter), calc((100vw - var(--fx-max)) / 2)) 0;
+  font: 500 clamp(2.3rem, 1.6rem + 3vw, 4.1rem)/1.06 var(--fx-display);
+  letter-spacing: -0.01em;
+  color: #fff;
+  background:
+    linear-gradient(140deg, rgba(30, 37, 102, 0.95) 30%, rgba(21, 23, 28, 0.74)),
+    url('https://kirans0615.github.io/friends-of-newark-library/assets/images/renderings/view-from-library-ave-day.jpg') center 40% / cover no-repeat;
+  background-size: auto, cover;
+  background-attachment: scroll, fixed;
+}
+body:where(.publicContentView:not(#PAGEID_18091):not(#PAGEID_18204):not(#PAGEID_18202):not(#PAGEID_18162)) .zoneHeader2Wrap::before,
+body#PAGEID_18204 .zoneContentWrap::before,
+body#PAGEID_18202 .zoneContentWrap::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  padding: 18px max(var(--fx-gutter), calc((100vw - var(--fx-max)) / 2)) clamp(40px, 6vw, 72px);
+  font: 400 clamp(1.05rem, 1rem + .4vw, 1.3rem)/1.5 var(--fx-body);
+  color: rgba(255, 255, 255, 0.86);
+  background:
+    linear-gradient(140deg, rgba(30, 37, 102, 0.95) 30%, rgba(21, 23, 28, 0.74)),
+    url('https://kirans0615.github.io/friends-of-newark-library/assets/images/renderings/view-from-library-ave-day.jpg') center 40% / cover no-repeat;
+  background-size: auto, cover;
+  background-attachment: scroll, fixed;
+}
+body#PAGEID_18095 .zoneHeader2Outer::before { content: "About the Friends"; }
+body#PAGEID_18095 .zoneHeader2Wrap::before { content: "Neighbors, readers, and families who keep Newark\2019s library strong."; }
+body#PAGEID_18093 .zoneHeader2Outer::before { content: "Join and support the Friends"; }
+body#PAGEID_18093 .zoneHeader2Wrap::before { content: "Membership starts at $15 a year and funds library programs all year long."; }
+body#PAGEID_18188 .zoneHeader2Outer::before { content: "News and newsletters"; }
+body#PAGEID_18188 .zoneHeader2Wrap::before { content: "Updates from the Friends and from the new library project."; }
+body#PAGEID_18161 .zoneHeader2Outer::before { content: "Board and bylaws"; }
+body#PAGEID_18161 .zoneHeader2Wrap::before { content: "Board meetings are open to the public."; }
+body#PAGEID_18148 .zoneHeader2Outer::before { content: "Volunteer with us"; }
+body#PAGEID_18148 .zoneHeader2Wrap::before { content: "No experience needed. Bring enthusiasm and a love for libraries."; }
+body#PAGEID_18204 .zoneContentOuter::before { content: "Imagine More: the case for a new library"; }
+body#PAGEID_18204 .zoneContentWrap::before { content: "See what the new Newark Free Library will bring to our city."; }
+body#PAGEID_18202 .zoneContentOuter::before { content: "Give to the Library Campaign"; }
+body#PAGEID_18202 .zoneContentWrap::before { content: "Help fund the community share of Newark\2019s new library."; }
+
+/* ---------- Inner page content ---------- */
+.publicContentView .WaPlaceHolderContent { background: transparent !important; }
+body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderContent > div,
+body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetMenuHorizontal)) > div {
+  max-width: var(--fx-max);
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) var(--fx-gutter) !important;
+  box-sizing: border-box;
+}
+body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2 > div:empty,
+body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetContent, .WaGadgetMenuHorizontal)) > div { padding: 0 !important; }
+body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadgetMenuHorizontal)) > div:has(.WaGadgetContent) { padding-bottom: 0 !important; }
+.publicContentView .WaPlaceHolderHeader2 [style*="background-color:#FFFFFF"],
+.publicContentView .WaPlaceHolderContent [style*="background-color:#FFFFFF"] { background-color: transparent !important; }
+.publicContentView .gadgetContentEditableArea { font-size: 17px; line-height: 1.6; }
+.publicContentView .gadgetContentEditableArea p:not([class*="fx-"]) { line-height: 1.6 !important; }
+.publicContentView .gadgetContentEditableArea img:not(.WaContentDivider) { max-width: 100%; height: auto; border-radius: 10px; }
+.publicContentView a:has(> img) { text-decoration: none !important; }
+.publicContentView .gadgetContentEditableArea ul { padding-left: 1.25em; }
+.publicContentView .gadgetContentEditableArea li { margin-bottom: .45em; }
+.publicContentView .gadgetContentEditableArea li::marker { color: var(--green-deep); }
+.publicContentView img.WaContentDivider { border-top-color: var(--line) !important; }
+#id_zTGKi1g:not(:has(.WaGadget, .WaGadgetOnly, .WaGadgetFirst)), #id_YwA84LW { display: none; }
+
+/* Buttons created in the Wild Apricot editor */
+.publicContentView a.stylizedButton,
+.publicContentView a.stylizedButton.buttonStyle001,
+.publicContentView a.stylizedButton.buttonStyle002,
+.publicContentView a.stylizedButton.buttonStyle003,
+.publicContentView a.stylizedButton.buttonStyle004,
+.publicContentView input[type="submit"],
+.publicContentView input[type="button"].functionalButton {
+  display: inline-block;
+  background: var(--navy) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--navy) !important;
+  color: #fff !important;
+  font: 700 15px/1.2 var(--fx-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  padding: 13px 24px !important;
+  border-radius: 4px !important;
+  height: auto !important;
+  cursor: pointer;
+  transition: transform .2s var(--fx-ease), background-color .2s, border-color .2s;
+}
+.publicContentView a.stylizedButton font { font-size: inherit !important; color: inherit !important; }
+.publicContentView a.stylizedButton:hover,
+.publicContentView input[type="submit"]:hover { background: var(--navy-deep) !important; border-color: var(--navy-deep) !important; transform: translateY(-1px); }
+.publicContentView a.stylizedButton.buttonStyle002 { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--ink) !important; }
+.publicContentView a.stylizedButton.buttonStyle002:hover { background: #c98923 !important; border-color: #c98923 !important; }
+.publicContentView a.stylizedButton.buttonStyle003 { background: transparent !important; color: var(--navy) !important; }
+.publicContentView a.stylizedButton.buttonStyle003:hover { background: var(--navy) !important; color: #fff !important; }
+
+/* News (blog gadget) */
+.publicContentView .WaGadgetBlog ul.boxesList li.boxesListItem,
+.publicContentView .WaGadgetBlog .boxOuterContainer {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(18px, 3vw, 32px);
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(21, 23, 28, 0.05);
+}
+.publicContentView .WaGadgetBlog h4.boxHeaderTitle,
+.publicContentView .WaGadgetBlog h4.boxHeaderTitle a {
+  font-family: var(--fx-display) !important;
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  color: var(--navy) !important;
+  text-decoration: none !important;
+  word-break: normal !important;
+  hyphens: manual !important;
+}
+.publicContentView .WaGadgetBlog .boxInfoContainer,
+.publicContentView .WaGadgetBlog .postedOn { color: var(--ink-soft); font-size: 14px; }
+
+/* ============================================================
+   Home page
+   ============================================================ */
+#PAGEID_18091 .WaPlaceHolderContent > div { padding: 0 !important; }
+#PAGEID_18091 .zoneHeader2Outer { display: none; }
+#PAGEID_18091 #id_BqtMLHX { margin: 0 !important; }
+#PAGEID_18091 #id_BqtMLHX > table,
+#PAGEID_18091 #id_BqtMLHX > table > tbody { display: block; width: 100%; }
+#PAGEID_18091 #id_BqtMLHX > table > tbody > tr { display: flex; flex-direction: column; width: 100%; }
+#PAGEID_18091 #id_BqtMLHX td.WaLayoutSeparator { display: none; }
+#PAGEID_18091 #id_BqtMLHX td.WaLayoutItem { display: block; width: 100% !important; padding: 0; }
+#PAGEID_18091 #id_1gIfcRE { order: 1; }
+#PAGEID_18091 #id_F8HG73x { order: 2; }
+#PAGEID_18091 #id_W3iFXEU > div { padding: 0 !important; }
+#PAGEID_18091 #id_RyvYjvU, #PAGEID_18091 #id_RyvYjvU > .gadgetStyleBody { margin: 0; padding: 0; }
+
+.fx { color: var(--ink); }
+.fx *, .fx *::before, .fx *::after { box-sizing: border-box; }
+.fx-wrap { max-width: var(--fx-max); margin: 0 auto; padding: 0 var(--fx-gutter); }
+.fx-sec { padding: clamp(56px, 7vw, 104px) 0; }
+.fx-warm { background: var(--paper-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fx p { margin: 0 0 1.1em; max-width: 64ch; }
+.publicContentView .fx h1, .publicContentView .fx h2, .publicContentView .fx h3 { margin: 0 0 .45em; }
+.publicContentView .fx h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); letter-spacing: -0.01em; }
+.publicContentView .fx h3 { font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); }
+.fx img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+.fx-lede { font-size: clamp(1.15rem, 1.05rem + .4vw, 1.4rem); line-height: 1.5; color: var(--ink-soft); }
+.fx-kicker { font-weight: 700; font-size: .92rem; color: var(--gold-ink); margin: 0 0 .9em !important; }
+
+/* buttons */
+.publicContentView .fx a.fx-btn {
+  display: inline-flex;
+  align-items: center;
+  font: 700 1rem/1.2 var(--fx-body);
+  padding: .9em 1.6em;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  text-decoration: none !important;
+  transition: transform .2s var(--fx-ease), background-color .2s, border-color .2s, color .2s;
+}
+.publicContentView .fx a.fx-btn:hover { transform: translateY(-2px); }
+.publicContentView .fx a.fx-btn:active { transform: translateY(0); }
+.publicContentView .fx a.fx-btn-gold { background: var(--gold); color: var(--ink) !important; }
+.publicContentView .fx a.fx-btn-gold:hover { background: #f0b455; }
+.publicContentView .fx a.fx-btn-navy { background: var(--navy); color: #fff !important; }
+.publicContentView .fx a.fx-btn-navy:hover { background: var(--navy-deep); }
+.publicContentView .fx a.fx-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, 0.65); }
+.publicContentView .fx a.fx-btn-light:hover { background: #fff; color: var(--navy) !important; border-color: #fff; }
+.publicContentView .fx a.fx-btn-line { color: var(--navy) !important; border-color: var(--navy); }
+.publicContentView .fx a.fx-btn-line:hover { background: var(--navy); color: #fff !important; }
+.publicContentView .fx a.fx-link {
+  display: inline-flex; align-items: center; gap: .5em;
+  font-weight: 700; color: var(--navy) !important; text-decoration: none !important;
+}
+.publicContentView .fx a.fx-link::after {
+  content: ""; width: 1.5em; height: 1.5px; background: currentColor;
+  transition: width .3s var(--fx-ease);
+}
+.publicContentView .fx a.fx-link:hover::after { width: 2.6em; }
+.publicContentView .fx a.fx-link-light { color: #fff !important; }
+
+/* hero */
+.fx-hero {
+  position: relative;
+  min-height: min(88vh, 800px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+  background: var(--navy-deep) url('https://kirans0615.github.io/friends-of-newark-library/assets/images/renderings/plaza.jpg') center / cover no-repeat;
+}
+.fx-hero video.fx-hero-media {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: 0; max-width: none;
+}
+.fx-hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(21, 23, 28, 0.30) 0%, rgba(21, 23, 28, 0.38) 50%, rgba(16, 18, 40, 0.9) 100%);
+}
+.fx-hero-content { position: relative; width: 100%; padding-top: 120px; padding-bottom: clamp(40px, 6vw, 80px); }
+.publicContentView .fx .fx-hero h1 {
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(2.7rem, 1.8rem + 4.2vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+  margin-bottom: .4em;
+}
+.fx-hero .fx-kicker { color: var(--gold); }
+.fx-hero .fx-lede { color: rgba(255, 255, 255, 0.9); max-width: 46ch; }
+.fx-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-hero-content > * { animation: fx-rise .9s var(--fx-ease) both; }
+  .fx-hero-content > *:nth-child(2) { animation-delay: .08s; }
+  .fx-hero-content > *:nth-child(3) { animation-delay: .2s; }
+  .fx-hero-content > *:nth-child(4) { animation-delay: .32s; }
+}
+@keyframes fx-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* mission */
+.fx-mission { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.fx-mission-mark { justify-self: center; }
+.fx-mission-mark img { width: clamp(180px, 22vw, 330px); border-radius: 0; opacity: .92; }
+@media (max-width: 860px) {
+  .fx-mission { grid-template-columns: 1fr; }
+  .fx-mission-mark { order: -1; justify-self: start; }
+  .fx-mission-mark img { width: 120px; opacity: .6; }
+}
+
+/* campaign */
+.fx-campaign {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 70px -40px rgba(30, 37, 102, 0.6);
+}
+.fx-campaign-body { padding: clamp(28px, 4.5vw, 60px); }
+.fx-campaign-figure { position: relative; min-height: 320px; overflow: hidden; }
+.fx-campaign-figure img {
+  position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; border-radius: 0 !important;
+  transition: transform 1.2s var(--fx-ease);
+}
+.fx-campaign:hover .fx-campaign-figure img { transform: scale(1.04); }
+.publicContentView .fx p.fx-stat { font: 500 clamp(3rem, 1.8rem + 4.6vw, 5.2rem)/1 var(--fx-display) !important; letter-spacing: -0.02em; margin: 0 0 .2em; color: #fff; white-space: nowrap; }
+.fx-campaign-body p { color: rgba(255, 255, 255, 0.82); }
+.fx-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 28px 0 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.publicContentView .fx p.fx-fact-name { font: 600 1.3rem/1.2 var(--fx-display) !important; color: var(--gold); margin: 0 0 .25em !important; }
+.publicContentView .fx p.fx-fact-note { font-size: .9rem; line-height: 1.45; margin: 0 !important; }
+@media (max-width: 860px) {
+  .fx-campaign { grid-template-columns: 1fr; }
+  .fx-campaign-figure { min-height: 220px; order: -1; }
+}
+@media (max-width: 480px) { .fx-facts { grid-template-columns: 1fr; } }
+
+/* events */
+.fx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
+.publicContentView .fx .fx-head h2 { margin: 0; }
+.fx-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fx-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s var(--fx-ease), box-shadow .3s var(--fx-ease), border-color .3s;
+}
+.fx-card:hover { transform: translateY(-4px); border-color: #cfcdc3; box-shadow: 0 24px 40px -28px rgba(21, 23, 28, 0.45); }
+.publicContentView .fx p.fx-card-when { font: 600 1rem/1.2 var(--fx-display) !important; color: var(--gold-ink); margin: 0 0 .7em !important; }
+.fx-card p { color: var(--ink-soft); font-size: .98rem; }
+.fx-card-meta { display: flex; justify-content: space-between; gap: 12px; font-size: .86rem !important; margin: auto 0 0 !important; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .fx-cards { grid-template-columns: 1fr; } }
+
+/* photo + callout */
+.fx-photo-row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: center; }
+.fx-photo { overflow: hidden; border-radius: 12px; }
+.fx-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 1.2s var(--fx-ease); }
+.fx-photo:hover img { transform: scale(1.03); }
+.fx-callout { background: var(--navy); color: #fff; border-radius: 12px; padding: clamp(24px, 3.5vw, 40px); }
+.publicContentView .fx .fx-callout h3 { color: #fff; }
+.fx-callout p { color: rgba(255, 255, 255, 0.85); }
+@media (max-width: 860px) { .fx-photo-row { grid-template-columns: 1fr; } }
+
+/* get involved */
+.fx-involve { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: clamp(24px, 3vw, 40px); }
+.fx-tile { border-radius: 12px; padding: clamp(24px, 3.5vw, 40px); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-height: 300px; }
+.fx-tile p { flex: 1 0 auto; }
+.fx-tile-join { background: #fff; border: 1px solid var(--line); }
+.fx-tile-volunteer {
+  color: #fff;
+  justify-content: flex-end;
+  background:
+    linear-gradient(180deg, rgba(21, 23, 28, 0.45), rgba(21, 23, 28, 0.9)),
+    url('https://kirans0615.github.io/friends-of-newark-library/assets/images/photos/community-storytime.jpg') center / cover no-repeat;
+}
+.fx-tile-volunteer p { flex: 0 0 auto; color: rgba(255, 255, 255, 0.9); }
+.publicContentView .fx .fx-tile-volunteer h3 { color: #fff; }
+.fx-tile-give { grid-column: 1 / -1; min-height: 0; background: var(--navy); color: #fff; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.fx-tile-give p { margin: 0; color: rgba(255, 255, 255, 0.85); }
+.publicContentView .fx .fx-tile-give h3 { color: #fff; }
+.fx-tile-tag { font-weight: 700; font-size: .88rem; color: var(--green-deep); margin: 0 0 .6em !important; flex: 0 0 auto !important; }
+.fx-tile-volunteer .fx-tile-tag { color: var(--gold); }
+.fx-renew { margin: 28px 0 0 !important; color: var(--ink-soft); font-size: .98rem; max-width: none !important; }
+@media (max-width: 760px) { .fx-involve { grid-template-columns: 1fr; } }
+
+/* scroll reveal (progressive enhancement, no JavaScript) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fx-reveal {
+      animation: fx-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+/* Existing concert + accomplishments content, shown below the rebuilt sections */
+#PAGEID_18091 #id_F8HG73x { background: var(--paper-warm); border-top: 1px solid var(--line); }
+#PAGEID_18091 #id_ubCneqR > div {
+  max-width: var(--fx-max);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--fx-gutter) !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  box-sizing: border-box;
+}
+#PAGEID_18091 #id_e6kCyeP { position: sticky; top: 100px; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(21, 23, 28, 0.5); margin: 0; }
+#PAGEID_18091 #id_pjWG5CD { margin: 0 !important; }
+#PAGEID_18091 #id_pjWG5CD > .gadgetStyleBody { padding: 0 !important; }
+#PAGEID_18091 #id_pjWG5CD div[align="center"],
+#PAGEID_18091 #id_pjWG5CD p[align="center"] { text-align: left; }
+#PAGEID_18091 #id_pjWG5CD p[align="center"] font[color="#3F8BAD"] { font: 600 clamp(1.9rem, 1.5rem + 1.6vw, 2.7rem)/1.1 var(--fx-display) !important; }
+#PAGEID_18091 #id_pjWG5CD h4,
+#PAGEID_18091 #id_pjWG5CD h4 font { font-size: 1.5rem !important; line-height: 1.2 !important; }
+#PAGEID_18091 #id_pjWG5CD h4 { margin: 1.6em 0 .5em !important; }
+#PAGEID_18091 #id_pjWG5CD h4:empty { display: none; }
+#PAGEID_18091 #id_pjWG5CD p font[style*="22px"] { font-size: 1.1rem !important; font-weight: 400; color: var(--ink) !important; }
+#PAGEID_18091 #id_pjWG5CD p strong:has(font[style*="22px"]) { font-weight: 400; }
+#PAGEID_18091 #id_pjWG5CD ul { margin: 0 0 .2em; }
+#PAGEID_18091 #id_pjWG5CD li p { margin: 0 0 .5em; }
+#PAGEID_18091 #id_pjWG5CD p:has(> br:only-child),
+#PAGEID_18091 #id_pjWG5CD p:has(> font > br:only-child),
+#PAGEID_18091 #id_pjWG5CD p:has(> font > strong > br:only-child),
+#PAGEID_18091 #id_pjWG5CD p:has(> img.WaContentDivider),
+#PAGEID_18091 #id_wYDVYi8 { display: none; }
+@media (max-width: 860px) {
+  #PAGEID_18091 #id_ubCneqR > div { grid-template-columns: 1fr; }
+  #PAGEID_18091 #id_e6kCyeP { position: static; }
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.publicContentView .zoneFooterOuter,
+.publicContentView .zoneFooter1Outer,
+.publicContentView .zoneBranding { background: var(--ink) !important; }
+.publicContentView .WaPlaceHolderFooter { background: transparent !important; color: rgba(255, 255, 255, 0.8); }
+.publicContentView .WaPlaceHolderFooter > div {
+  max-width: var(--fx-max);
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 76px) var(--fx-gutter) 0 !important;
+  box-sizing: border-box;
+}
+#id_G2YBFc7 > table, #id_G2YBFc7 > table > tbody { display: block; width: 100%; }
+#id_G2YBFc7 > table > tbody > tr { display: grid; grid-template-columns: 2.3fr 1fr; gap: 40px; }
+#id_G2YBFc7 td.WaLayoutSeparator { display: none; }
+#id_G2YBFc7 td.WaLayoutItem { display: block; width: auto !important; padding: 0; }
+#id_G2YBFc7::after {
+  content: "\00a9  Friends of the Newark Free Library. A 501(c)(3) nonprofit.";
+  display: block;
+  margin-top: 48px;
+  padding: 22px 0 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.fx-foot { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 40px; }
+.publicContentView .fx-foot img { height: 50px !important; width: auto !important; filter: brightness(0) invert(1); margin: 0 0 16px; border-radius: 0 !important; }
+.fx-foot p { color: rgba(255, 255, 255, 0.65); font-size: 15px; line-height: 1.55 !important; max-width: 32ch; margin: 0 0 .9em; }
+.publicContentView .WaPlaceHolderFooter h4,
+.publicContentView .WaPlaceHolderFooter [class*="EditableArea"] h4 {
+  font: 700 13.5px/1.2 var(--fx-body);
+  color: #fff;
+  letter-spacing: .03em;
+  text-transform: none;
+  margin: 6px 0 16px;
+}
+.fx-foot ul { list-style: none; margin: 0; padding: 0 !important; }
+.fx-foot li { margin: 0 0 10px !important; font-size: 15.5px; }
+.publicContentView .WaPlaceHolderFooter a { color: rgba(255, 255, 255, 0.82) !important; text-decoration: none; transition: color .2s; }
+.publicContentView .WaPlaceHolderFooter a:hover { color: var(--gold) !important; text-decoration: underline; text-underline-offset: 3px; }
+/* existing contact gadget: make it readable on the dark footer */
+#id_qaEYYpN, #id_qaEYYpN * { color: rgba(255, 255, 255, 0.82) !important; font-family: var(--fx-body) !important; line-height: 1.5 !important; }
+#id_qaEYYpN p { font-size: 15.5px !important; margin: 0 0 6px !important; overflow-wrap: anywhere; }
+#id_qaEYYpN p:has(> br:only-child), #id_qaEYYpN p:first-child:not(:has(a)):has(br) { display: none; }
+#id_qaEYYpN p font[style*="24px"] { font: 700 13.5px/1.2 var(--fx-body) !important; color: #fff !important; letter-spacing: .03em; display: inline-block; margin: 6px 0 10px; }
+#id_qaEYYpN p:nth-child(2) font[style*="24px"]::after { content: ""; }
+.publicContentView .WaPlaceHolderFooter .WaGadgetSocialProfile { margin-top: 14px; }
+.publicContentView .zoneBranding .zoneInner { max-width: var(--fx-max); margin: 0 auto; padding: 0 var(--fx-gutter) 28px; box-sizing: border-box; text-align: left; }
+.publicContentView #idFooterPoweredByContainer { text-align: left; margin: 0 !important; padding: 0 !important; }
+.publicContentView #idFooterPoweredByWA, .publicContentView #idFooterPoweredByWA a { color: rgba(255, 255, 255, 0.4) !important; font-size: 12.5px; }
+@media (max-width: 900px) {
+  #id_G2YBFc7 > table > tbody > tr { grid-template-columns: 1fr; }
+  .fx-foot { grid-template-columns: 1fr 1fr; }
+  .fx-foot > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .fx-foot { grid-template-columns: 1fr; } }
+
+/* ---------- Page-to-page transitions (Chrome / Edge) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: fx-vt-out .28s var(--fx-ease) both; }
+::view-transition-new(root) { animation: fx-vt-in .4s var(--fx-ease) both; }
+@keyframes fx-vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes fx-vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .fx-campaign-figure img, .fx-photo img, .fx-card { transition: none; }
+}
+
+/* ---------- Campaign template: its header zone holds a large logo, not the menu ---------- */
+.publicContentView .zoneHeader1Outer:not(:has(.WaGadgetMenuHorizontal)) {
+  position: static;
+  background: var(--navy-deep);
+  border-bottom: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.publicContentView .zoneHeader1Outer:not(:has(.WaGadgetMenuHorizontal)) .header1StickyWrapper { position: static !important; width: auto !important; }
+.publicContentView .zoneHeader1Outer:not(:has(.WaGadgetMenuHorizontal)) .WaPlaceHolderHeader1 > div {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--fx-gutter) !important;
+  box-sizing: border-box;
+}
+#id_aGaRX6h > table, #id_aGaRX6h > table > tbody { display: block; width: 100%; }
+#id_aGaRX6h > table > tbody > tr { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+#id_aGaRX6h td.WaLayoutSeparator { display: none; }
+#id_aGaRX6h td.WaLayoutItem { display: block; width: auto !important; }
+#id_mom4Ihr > .gadgetStyleBody { padding: 0 !important; }
+#id_mom4Ihr p { display: none; }
+#id_mom4Ihr > .gadgetStyleBody::before {
+  content: "The Newark Free Library building is closed while its new home is under construction.";
+  display: block;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  line-height: 1.35;
+  padding: 9px 0;
+}
+#id_CiBWQu3 > div { display: flex; align-items: center; gap: 14px; }
+.publicContentView .zoneFooterOuter:not(:has(.WaPlaceHolderFooter)) .zoneFooter::before {
+  content: "\00a9  Friends of the Newark Free Library. A 501(c)(3) nonprofit.  PO Box 5539, Newark, DE 19714";
+  display: block;
+  max-width: var(--fx-max);
+  margin: 0 auto;
+  padding: 44px var(--fx-gutter) 10px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Gadget titles set in the Wild Apricot editor */
+.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle h4,
+.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle h4 strong {
+  font-family: var(--fx-display) !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem) !important;
+  text-transform: none !important;
+  color: var(--navy) !important;
+  word-break: normal !important;
+  hyphens: manual !important;
+  line-height: 1.15 !important;
+}
+.publicContentView [class*="gadgetStyle"] .gadgetStyleTitle { background: transparent !important; border: 0 !important; padding-left: 0 !important; }
+.publicContentView [style*="Roboto Condensed"] { font-family: inherit !important; }
+#id_dCf3SHL { background-color: transparent !important; }
+#id_dCf3SHL > .gadgetStyleBody { padding: 0 !important; }
+#id_dCf3SHL img { width: 100%; border-radius: 14px !important; box-shadow: 0 40px 70px -40px rgba(30, 37, 102, 0.55); }
+
+/* ---------- Pages that keep content in the menu zone (Events) ---------- */
+.publicContentView .zoneHeader1Outer:has(.WaGadgetMenuHorizontal:not(.WaGadgetOnly)) {
+  position: static;
+  background: transparent;
+  border-bottom: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.publicContentView .WaPlaceHolderHeader1 > div > .WaGadgetMenuHorizontal:not(.WaGadgetOnly) {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(250, 250, 248, 0.96) !important;
+  border-bottom: 1px solid var(--line);
+}
+.publicContentView .WaPlaceHolderHeader1 > div > [class*="WaGadget"]:not(.WaGadgetMenuHorizontal),
+.publicContentView .WaPlaceHolderHeader1 > div > [class*="WaLayoutContainer"]:has(~ .WaGadgetMenuHorizontal),
+.publicContentView .WaPlaceHolderHeader1 > div > .WaGadgetMenuHorizontal ~ [class*="WaLayoutContainer"] {
+  max-width: var(--fx-max);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--fx-gutter);
+  padding-right: var(--fx-gutter);
+  box-sizing: border-box;
+}
+.publicContentView .WaPlaceHolderHeader1 > div > .WaGadgetMenuHorizontal + [class*="WaGadget"] { margin-top: clamp(28px, 4vw, 56px) !important; }
+
+/* ---------- v5.1 responsive fixes ---------- */
+#PAGEID_18091 #id_BqtMLHX td.WaLayoutItem,
+#id_G2YBFc7 td.WaLayoutItem,
+#id_nsqd63V td.WaLayoutItem,
+#id_aGaRX6h td.WaLayoutItem { margin: 0 !important; }
+
+@media (max-width: 760px) {
+  .publicContentView .WaPlaceHolderHeader > div { flex-wrap: wrap; gap: 0 16px; padding-bottom: 8px !important; }
+  #id_z9FGUzH { flex: 1 1 100%; }
+  #id_z9FGUzH .gadgetStyleBody::before { padding: 9px 0 6px; }
+  #id_aGaRX6h > table > tbody > tr { flex-wrap: wrap; gap: 0 16px; padding-bottom: 8px; }
+}
+
+/* Tablet and small laptop: logo and the donate button on one row, page links on a second row */
+@media (min-width: 617px) and (max-width: 1240px) {
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 10px 0 4px;
+    row-gap: 2px;
+  }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel::before { content: ""; order: 10; flex: 0 0 100%; height: 0; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li { order: 20; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:first-child { order: 0; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:has(> .item > a[href$="/page-18202"]) { order: 5; margin-left: auto; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li:nth-child(2) > .item > a { padding-left: 0; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a { white-space: nowrap; }
+}
+
+
+/* System pages (log in, search, errors): keep their small menu readable on the navy bar */
+.publicContentView .zoneHeaderOuter .WaGadgetCustomMenu,
+.publicContentView .zoneHeaderOuter .WaGadgetCustomMenu ul,
+.publicContentView .zoneHeaderOuter .WaGadgetCustomMenu li { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.publicContentView .zoneHeaderOuter .WaGadgetCustomMenu a {
+  color: #fff !important;
+  font: 600 13.5px/1.2 var(--fx-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+.publicContentView .zoneHeaderOuter .WaGadgetCustomMenu a:hover { color: var(--gold) !important; }
+.publicContentView .WaGadgetBreadcrumbs, .publicContentView .WaGadgetBreadcrumbs a { font-size: 13.5px; color: var(--ink-soft); }
+
+
+/* v5.2 small fixes */
+.publicContentView .gadgetContentEditableArea [style*="white-space: pre"] { white-space: normal !important; }
+.publicContentView a[href^="mailto:"] { overflow-wrap: anywhere; }
+.publicContentView .zoneHeader1Outer .gadgetContentEditableArea a:not(.stylizedButton) { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(45, 53, 145, 0.35); text-underline-offset: 3px; }
+.publicContentView .zoneHeader1Outer .gadgetContentEditableArea a:not(.stylizedButton):hover { color: var(--green-deep); }
+
+/* v5.3 fixes from the full-site check */
+.publicContentView .gadgetContentEditableArea iframe, .publicContentView .WaGadgetCustomHTML iframe { max-width: 100%; }
+.publicContentView .gadgetContentEditableArea a { overflow-wrap: anywhere; }
+/* headings the editors typed in lower or mixed case relied on the old theme to capitalise them */
+.publicContentView .zoneContentOuter .gadgetContentEditableArea h4:not([class*="fx-"]),
+.publicContentView .zoneHeader1Outer .gadgetContentEditableArea h4,
+.publicContentView .zoneHeader2Outer .gadgetContentEditableArea h4 { text-transform: uppercase; letter-spacing: .02em; font-size: 1.25rem; }
+.publicContentView .fx h4, .publicContentView .fx h3, .publicContentView .fx h2 { text-transform: none; }
+@media (min-width: 617px) and (max-width: 900px) {
+  .publicContentView .zoneHeader1Outer, .publicContentView .zoneHeader2Outer:has(.WaGadgetMenuHorizontal), .publicContentView .WaPlaceHolderHeader1 > div > .WaGadgetMenuHorizontal:not(.WaGadgetOnly) { position: static; }
+  .publicContentView .WaGadgetMenuHorizontal .menuInner ul.firstLevel > li > .item > a { font-size: 13px; padding: 8px 7px; }
+}
+
+/* v5.4 */
+.publicContentView .gadgetContentEditableArea p, .publicContentView .gadgetContentEditableArea font, .publicContentView .gadgetContentEditableArea span { overflow-wrap: anywhere; }
+#PAGEID_18095 h4.gadgetTitleH4 { text-transform: lowercase !important; }
+#PAGEID_18095 h4.gadgetTitleH4::first-letter { text-transform: uppercase !important; }
