@@ -1,0 +1,9 @@
+Backup (2026-12-21) of the text of the "System Page Margins" template footer gadget, replaced with footer-gadget.html at the client's request:
+Library Hours
+Monday: 10:00am - 9:00pm
+Tuesday: 10:00am - 9:00pm
+Wednesday: 10:00am - 9:00pm
+Thursday: Closed
+Friday: 10:00am - 5:00pm
+Saturday: 10:00am - 5:00pm
+(Second footer column, left in place but hidden by CSS: "Friends of the Newark Free Library / 750 Library Avenue / Newark, DE 19711 / friendsofnewarkfreelibrary@gmail.com")
