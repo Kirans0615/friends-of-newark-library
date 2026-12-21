@@ -940,3 +940,10 @@ body.publicContentView:not(#PAGEID_18091) .WaPlaceHolderHeader2:not(:has(.WaGadg
 :is(.publicContentView, body) font[color="#F6989D"] { color: #b3263e !important; }
 /* Logged-in (admin) view keeps Wild Apricot's own menu layout; swap its turquoise bar for brand navy so menu text stays readable */
 body:not(.publicContentView) .WaGadgetMenuHorizontal :is(ul.firstLevel, .menuButton) { background-color: var(--navy) !important; }
+/* Volunteer tile: solid pill behind the "Hands-on" tag so it reads over the photo (client log, Update 6) */
+.fx-tile-volunteer .fx-tile-tag {
+  display: inline-block; align-self: flex-start;
+  background: var(--gold); color: #1b1d3a !important;
+  padding: .3em .85em; border-radius: 999px; line-height: 1.3;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6);
+}
