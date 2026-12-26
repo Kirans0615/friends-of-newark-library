@@ -188,3 +188,13 @@ A full pass over all 13 pages plus `assets/`, specifically to check the site is 
 - Follow-up, same day: the "System Page Margins" template (Contact profile, Event details, Unsubscribe pages) now uses the same footer as the main pages. Its first footer block holds `wild-apricot-live/footer-gadget.html`, replacing "Library Hours" (backup text in `wild-apricot-live/old-system-footer-hours.txt`). Its address block now matches the main pages (PO Box 5539, Newark, DE 19714), replacing "750 Library Avenue, Newark, DE 19711".
 - Home page concerts block (original WA gadget `#id_pjWG5CD`, not in the saved copies): the last sentence now reads "Save your free seat by visiting the library calendar to reserve your spot."
 - Client log "Update 6": Volunteer tile "Hands-on" tag now a solid gold pill; text reads "Help at concerts, book giveaways and community events like the Halloween Parade."
+
+## 2026-12-26: Small fixes on the live Wild Apricot site
+
+- **Typos:** Volunteer ("RIght now", "An experienced members"), About Us ("ukelele" to "ukulele"), and a stray "<" in front of the Zeffy form on Campaign Donations. The form code itself is unchanged.
+- **News:** newsletter list reordered newest first. The October 2026 issue was at the bottom.
+- **Image descriptions (alt text):** added to 5 photos on About Us and 5 images on Campaign Case for Support, written from the images themselves. The Case for Support cover links to a PDF, so its text says so.
+- **Campaign pages footer:** the "Home 2024" template (used only by pages 18204 and 18202) had an empty footer zone. It now holds `wild-apricot-live/campaign-footer-gadget.html`, styled by the existing `.fx-foot` CSS. No stylesheet change.
+- **Not changed:** the Events page and the footer X icon (on hold at the user's request), and PO Box 8093 on Campaign Donations (needs the client's answer).
+- **Checked:** links on the nine menu pages. The Delaware Live and Newark Post links flagged on 12/19 load. One old Events registration link (libcal 11506959) fails. The Google Form embedded on the Volunteer page answers 401 to a logged-out request, so visitors may be asked to sign in to Google.
+- The static pages already had the right spelling and newsletter order, so no HTML changes were needed here.
