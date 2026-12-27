@@ -209,3 +209,4 @@ From the client's request. Applied to these static pages; the matching live Wild
 - **Brochure guide:** six items on the home page (who, what, join with QR code, volunteer, connect, calendar).
 - **Library vs. Friends:** the Events and About pages say the library runs the music programs, the Friends fund them, and link to the library's own calendar.
 - **January 16, 2027 concert (The Honey Badgers):** details come from libcal event 17545481. No event image is in this repo, so none is shown. The libcal page also carries an "online event" notice that conflicts with its street address; we list the address.
+- **Published live and checked 2026-12-27:** stylesheet, Home, Events, About Us, Campaign Donations, Campaign Case ("Donate Now" is now "Donate to the Capital Campaign"), Join (Annual Appeal wording and both addresses), and the footers of three templates.
