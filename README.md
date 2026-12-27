@@ -90,6 +90,12 @@ If an endpoint is set but the POST fails, the form falls back to the pre-filled 
 3. **Events calendar:** `events.html` currently points visitors to Facebook and the newsletter for dates. Once Wild Apricot's own events/calendar widget is live, embed it in the "Find the next event" section so dates there are always current without hand-editing this page.
 4. **The homepage/footer email-blast signup vs. the quarterly newsletter on `news.html`** are two different cadences sharing one `endpoints.newsletter` POST target — that's fine as long as whatever list tool sits behind that endpoint (or Wild Apricot's own contact/email-blast list) can tag or segment the two, since right now both submissions look identical to the endpoint.
 
+## Publishing to the live Wild Apricot site
+
+There is no deploy script. Edits are pasted into the Wild Apricot admin by hand (site admin login needed): the stylesheet under **Website > CSS**, page text through each gadget's **Edit HTML**. `wild-apricot-live/` holds copies of what is published.
+
+**Mailing addresses:** PO Box 5539 is general mail (Friends of the Newark Free Library). PO Box 8093 is for new-library gifts (Capital Campaign Committee). Keep both labelled wherever an address appears.
+
 ## Content still needed from you
 
 Nothing below is shown to visitors as a placeholder. Each spot uses neutral, true copy until the real content arrives.

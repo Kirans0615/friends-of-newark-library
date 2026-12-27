@@ -947,3 +947,24 @@ body:not(.publicContentView) .WaGadgetMenuHorizontal :is(ul.firstLevel, .menuBut
   padding: .3em .85em; border-radius: 999px; line-height: 1.3;
   box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6);
 }
+
+/* ---------- 2026-12-27: brochure guide, operating work vs. Capital Campaign, next concert, two mailboxes ---------- */
+.fx-inline { margin: 0 0 32px; }
+.fx-funds { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.fx-fund { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; }
+.fx-fund .fx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 24px; }
+.fx .fx-mail { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .96rem; }
+.fx-guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin-top: clamp(24px, 3vw, 40px); }
+.fx-guide-item { border-top: 2px solid var(--navy); padding-top: 16px; min-width: 0; }
+.fx .fx-guide-item p { margin: 0 0 .7em; font-size: 1rem; overflow-wrap: anywhere; }
+:is(.publicContentView, body) .fx .fx-guide-item a { color: var(--navy) !important; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.fx-guide-join { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
+:is(.publicContentView, body) .fx .fx-guide-join img { flex: none; width: 120px !important; height: auto; border-radius: 6px; background: #fff; }
+.fx-next { background: var(--navy); color: #fff; border-radius: 12px; padding: clamp(22px, 3vw, 36px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin: 0 0 22px; }
+:is(.publicContentView, body) .fx .fx-next h3 { color: #fff; }
+:is(.publicContentView, body) .fx .fx-next p { color: rgba(255, 255, 255, .86); margin: 0; max-width: 56ch; }
+:is(.publicContentView, body) .fx .fx-next p.fx-next-when { color: var(--gold); font-weight: 700; margin: 0 0 .5em; }
+.fx .fx-note { max-width: none; margin: 0; padding: 14px 18px; background: var(--paper-warm); border-left: 3px solid var(--gold); }
+@media (max-width: 900px) { .fx-guide { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .fx-funds { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .fx-guide { grid-template-columns: 1fr; } }

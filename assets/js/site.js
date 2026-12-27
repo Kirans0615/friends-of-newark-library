@@ -379,6 +379,7 @@
   }
 
   var checkTo = "a check payable to <strong>Friends of the Newark Free Library</strong> to PO Box 5539, Newark, DE 19714";
+  var campaignCheckTo = "a check payable to <strong>Friends of the Newark Free Library</strong> to the Capital Campaign Committee, PO Box 8093, Newark, DE 19714";
   var mailCheck = "In the meantime, you can mail " + checkTo + ".";
 
   function initForms() {
@@ -391,8 +392,8 @@
     initEndpointForm("#contact-form", "#contact-status", "contact", "Website message",
       "Message sent &mdash; thank you. We'll reply by email as soon as we can.");
     initGivingForm("#campaign-form", "#campaign-status", "campaign", "Library Campaign gift",
-      "Online giving to the Library Campaign is opening soon. " + mailCheck +
-      " Please note &ldquo;Library Campaign&rdquo; on the memo line, or <a href=\"{{mailto}}\">email us</a> and we'll follow up.");
+      "Online giving to the Capital Campaign is opening soon. In the meantime, you can mail " + campaignCheckTo + "." +
+      " Please note &ldquo;Capital Campaign&rdquo; on the memo line, or <a href=\"{{mailto}}\">email us</a> and we'll follow up.");
     initGivingForm("#annual-form", "#annual-status", "annual", "Annual Appeal gift",
       "Online giving to the Annual Appeal is opening soon. " + mailCheck +
       " Please note &ldquo;Annual Appeal&rdquo; on the memo line, or <a href=\"{{mailto}}\">email us</a> and we'll follow up.");

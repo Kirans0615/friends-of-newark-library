@@ -198,3 +198,14 @@ A full pass over all 13 pages plus `assets/`, specifically to check the site is 
 - **Not changed:** the Events page and the footer X icon (on hold at the user's request), and PO Box 8093 on Campaign Donations (needs the client's answer).
 - **Checked:** links on the nine menu pages. The Delaware Live and Newark Post links flagged on 12/19 load. One old Events registration link (libcal 11506959) fails. The Google Form embedded on the Volunteer page answers 401 to a logged-out request, so visitors may be asked to sign in to Google.
 - The static pages already had the right spelling and newsletter order, so no HTML changes were needed here.
+
+## 2026-12-27: Two mailboxes, Capital Campaign section, brochure guide, January 16 concert
+
+From the client's request. Applied to these static pages; the matching live Wild Apricot snippets are in `wild-apricot-live/`.
+
+- **Mailboxes confirmed by the client:** PO Box 5539 is Friends of the Newark Free Library (general, dues, Annual Appeal). PO Box 8093 is the Capital Campaign Committee (new-library gifts). This settles the PO Box 8093 question left open on 2026-12-26.
+- **Operating work vs. Capital Campaign:** new two-card section on the home page. The button reads "Donate to the Capital Campaign".
+- **Annual Appeal online:** there is still no separate Zeffy form. Here the form falls back to mail-a-check. On the live site the Annual Appeal button opens Join and Support the Friends, whose Zeffy form takes operating-budget donations.
+- **Brochure guide:** six items on the home page (who, what, join with QR code, volunteer, connect, calendar).
+- **Library vs. Friends:** the Events and About pages say the library runs the music programs, the Friends fund them, and link to the library's own calendar.
+- **January 16, 2027 concert (The Honey Badgers):** details come from libcal event 17545481. No event image is in this repo, so none is shown. The libcal page also carries an "online event" notice that conflicts with its street address; we list the address.
