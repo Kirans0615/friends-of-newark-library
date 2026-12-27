@@ -923,3 +923,6 @@ legend { font-weight: 700; padding-inline: 0.4em; }
 @media (max-width: 860px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .fund-split, .mailboxes { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .guide-grid { grid-template-columns: 1fr; } }
+.next-event img { flex: none; width: 170px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius-sm); }
+.next-event-text { flex: 1 1 280px; }
+@media (max-width: 560px) { .next-event img { width: 100%; } }

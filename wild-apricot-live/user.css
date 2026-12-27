@@ -968,3 +968,7 @@ body:not(.publicContentView) .WaGadgetMenuHorizontal :is(ul.firstLevel, .menuBut
 @media (max-width: 900px) { .fx-guide { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .fx-funds { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .fx-guide { grid-template-columns: 1fr; } }
+/* concert photo in the next-concert banner */
+:is(.publicContentView, body) .fx .fx-next img { flex: none; width: 170px !important; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 8px !important; }
+.fx-next-text { flex: 1 1 280px; }
+@media (max-width: 560px) { :is(.publicContentView, body) .fx .fx-next img { width: 100% !important; } }
