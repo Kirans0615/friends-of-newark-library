@@ -210,3 +210,9 @@ From the client's request. Applied to these static pages; the matching live Wild
 - **Library vs. Friends:** the Events and About pages say the library runs the music programs, the Friends fund them, and link to the library's own calendar.
 - **January 16, 2027 concert (The Honey Badgers):** details come from libcal event 17545481. The client supplied the photo later the same day (`assets/images/photos/honey-badgers.jpg`). The libcal page also carries an "online event" notice that conflicts with its street address; we list the address.
 - **Published live and checked 2026-12-27:** stylesheet, Home, Events, About Us, Campaign Donations, Campaign Case ("Donate Now" is now "Donate to the Capital Campaign"), Join (Annual Appeal wording and both addresses), and the footers of three templates.
+
+## 2026-12-28: Celebration Brunch date on the live Events page
+
+- **Date changed at the user's request:** the invitation now reads "Sunday, May 2nd, 2027 | 11:30AM" (was "Sunday, May 17th"). The date is part of the picture, so the line was redrawn in a new image, `/resources/Pictures/CelebrationBrunchInvite-2027-05-02.png` in Wild Apricot Files. The old `FinalBrunchInvitenourl.png` is still there. Alt text added; markup in `wild-apricot-live/events-brunch-invite.html` (same gadget as `events-next-concert.html`, directly below it).
+- **Not changed, needs the client's confirmation for 2027:** time, venue, caterer, prices, performers and speakers on the invitation, and the ticket form, which is still Zeffy's `celebration-brunch--2026`.
+- The static pages do not mention the brunch, so no HTML changes were needed here.
